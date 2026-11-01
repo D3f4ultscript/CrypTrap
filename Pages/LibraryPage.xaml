@@ -1,0 +1,145 @@
+﻿<UserControl x:Class="CrypTrap.Pages.LibraryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CrypTrap.Controls">
+    <Grid Margin="40,6,40,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Library" Style="{StaticResource H1}"/>
+            <TextBlock Text="Your favorite games and everything you played. One click and you're back in." Style="{StaticResource Sub}" Margin="0,4,0,16"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,16">
+            <Border DockPanel.Dock="Left" Style="{StaticResource SegmentHost}">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="TabFav" Style="{StaticResource Segment}" GroupName="lib" IsChecked="True" Checked="Tab_Changed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE735;" Style="{StaticResource Ico}" FontSize="12" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                            <TextBlock Text="Favorites" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="TabHistory" Style="{StaticResource Segment}" GroupName="lib" Checked="Tab_Changed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE81C;" Style="{StaticResource Ico}" FontSize="12" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"/>
+                            <TextBlock Text="History" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </Border>
+            <StackPanel x:Name="FavTools" DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBox x:Name="AddBox" Width="300" Tag="Add a game: link or place ID" KeyDown="AddBox_KeyDown"/>
+                <Button Style="{StaticResource Neon}" Click="Add_Click" Margin="8,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE710;" Style="{StaticResource Ico}" FontSize="12" Foreground="White"/>
+                        <TextBlock Text="Add" Margin="7,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <StackPanel x:Name="HistTools" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+                <TextBox x:Name="Search" Width="240" Tag="Search history..." TextChanged="Search_Changed"/>
+                <Button Style="{StaticResource Danger}" Content="Clear" Click="Clear_Click" Margin="8,0,0,0"/>
+            </StackPanel>
+            <TextBlock/>
+        </DockPanel>
+
+        <!-- Favorites -->
+        <ScrollViewer x:Name="FavArea" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="FavList" c:Anim.StaggerItems="True">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="5" VerticalAlignment="Top" Margin="-6,0"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="6">
+                            <Button Style="{StaticResource GameCard}" Click="Servers_Click" c:Anim.Play="Play_Click" Tag="{Binding PlaceId}" ToolTip="Open in server browser"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0">
+                                <Button Style="{StaticResource IconBtn}" Width="30" Height="30" Click="FavShortcut_Click" Tag="{Binding}" ToolTip="Desktop shortcut" Margin="0,0,6,0" Background="#A0000000">
+                                    <TextBlock Text="&#xE718;" Style="{StaticResource Ico}" FontSize="12"/>
+                                </Button>
+                                <Button Style="{StaticResource IconBtn}" Width="30" Height="30" Click="Unfav_Click" Tag="{Binding PlaceId}" ToolTip="Remove from favorites">
+                                    <TextBlock Text="&#xE735;" Style="{StaticResource Ico}" FontSize="12" Foreground="{DynamicResource Warn}"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- History -->
+        <ListBox x:Name="HistList" Grid.Row="2" Style="{StaticResource CleanList}" ItemContainerStyle="{StaticResource PlainItem}"
+                 VirtualizingPanel.ScrollUnit="Pixel" Visibility="Collapsed" c:Anim.StaggerItems="True">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <ContentControl Style="{StaticResource GlassRow}" Padding="12" Margin="0,0,6,8">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Left" Width="56" Height="56">
+                                <Rectangle RadiusX="12" RadiusY="12" Fill="#20FFFFFF"/>
+                                <Rectangle RadiusX="12" RadiusY="12">
+                                    <Rectangle.Fill>
+                                        <ImageBrush ImageSource="{Binding IconUrl, TargetNullValue={x:Null}}" Stretch="UniformToFill"/>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                            </Grid>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource IconBtn}" Click="ToggleFav_Click" Tag="{Binding}" Margin="0,0,8,0" ToolTip="Favorite">
+                                    <TextBlock FontSize="13">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource Ico}">
+                                                <Setter Property="Text" Value="&#xE734;"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                        <Setter Property="Text" Value="&#xE735;"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource Warn}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Button>
+                                <Button Style="{StaticResource IconBtn}" Click="Servers_Click" Tag="{Binding PlaceId}" Margin="0,0,8,0" ToolTip="Server browser">
+                                    <TextBlock Text="&#xE774;" Style="{StaticResource Ico}" FontSize="13"/>
+                                </Button>
+                                <Button Style="{StaticResource IconBtn}" Click="CopyHistJob_Click" Tag="{Binding}" Margin="0,0,8,0" ToolTip="Copy the Job ID of that server">
+                                    <TextBlock Text="&#xE8C8;" Style="{StaticResource Ico}" FontSize="13"/>
+                                </Button>
+                                <Button Style="{StaticResource GlassBtn}" Click="RejoinServer_Click" Tag="{Binding}" Margin="0,0,8,0" Padding="14,9" ToolTip="Try to join the exact same server again">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE72C;" Style="{StaticResource Ico}" FontSize="11"/>
+                                        <TextBlock Text="Same server" Margin="7,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource Neon}" Click="Play_Click" Tag="{Binding PlaceId}" Padding="16,9">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE768;" Style="{StaticResource Ico}" FontSize="11" Foreground="White"/>
+                                        <TextBlock Text="Play" Margin="7,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Margin="16,0,12,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource H2}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Sub}" Style="{StaticResource Sub}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel x:Name="Empty" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+            <Grid Width="90" Height="90" HorizontalAlignment="Center">
+                <Ellipse Fill="{DynamicResource AccentGradientDiag}" Opacity="0.35">
+                    <Ellipse.Effect><BlurEffect Radius="30"/></Ellipse.Effect>
+                </Ellipse>
+                <TextBlock x:Name="EmptyIcon" Text="&#xE734;" FontFamily="{StaticResource Icons}" FontSize="38" Foreground="{DynamicResource Text}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock x:Name="EmptyTitle" Style="{StaticResource H2}" FontSize="18" HorizontalAlignment="Center" Margin="0,14,0,4"/>
+            <TextBlock x:Name="EmptySub" Style="{StaticResource Sub}" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

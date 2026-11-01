@@ -1,0 +1,105 @@
+﻿<UserControl x:Class="CrypTrap.Pages.ModsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CrypTrap.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,6,40,34" c:Anim.Stagger="True">
+            <TextBlock Text="Mods" Style="{StaticResource H1}"/>
+            <TextBlock Text="Swap cursors, sounds, fonts and any game file. Originals are always backed up and restored." Style="{StaticResource Sub}" Margin="0,4,0,18"/>
+
+            <ContentControl Style="{StaticResource Glass}" Padding="24,20">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ModsEnabled}"/>
+                    <Border DockPanel.Dock="Left" Width="46" Height="46" CornerRadius="14" Background="{DynamicResource AccentGradientDiag}" Margin="0,0,16,0">
+                        <TextBlock Text="&#xE790;" Style="{StaticResource Ico}" Foreground="White" FontSize="19" HorizontalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Mods enabled" Style="{StaticResource H2}" FontSize="16"/>
+                        <TextBlock x:Name="ModCount" Text="0 files" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </DockPanel>
+            </ContentControl>
+
+            <TextBlock Text="QUICK MODS" Style="{StaticResource Caps}"/>
+            <UniformGrid Columns="3" Margin="-6,0">
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22">
+                    <StackPanel>
+                        <Border Width="46" Height="46" CornerRadius="14" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Left" BorderBrush="{DynamicResource Accent1}" BorderThickness="1">
+                            <TextBlock Text="&#xE8B0;" Style="{StaticResource Ico}" Foreground="{DynamicResource Accent1}" FontSize="19" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Custom cursor" Style="{StaticResource H2}" FontSize="16" Margin="0,16,0,0"/>
+                        <TextBlock x:Name="CursorState" Text="Default" Style="{StaticResource Sub}" Margin="0,2,0,16"/>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource Neon}" Content="Choose PNG / CUR" Click="Cursor_Click" Margin="0,0,8,0"/>
+                                <Button Style="{StaticResource Ghost}" Content="Reset" Click="CursorReset_Click"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Style="{StaticResource Ghost}" Content="Normal only" Click="CursorNormal_Click" Margin="0,0,8,0"/>
+                                <Button Style="{StaticResource Ghost}" Content="Click (hand) only" Click="CursorClick_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="CursorSizeText" Text="Size: 32 px" Style="{StaticResource Sub}" Margin="0,14,0,2"/>
+                            <Slider x:Name="CursorSizeSlider" Minimum="8" Maximum="64" Value="32" SmallChange="1" LargeChange="4" IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="CursorSize_Changed"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22">
+                    <StackPanel>
+                        <Border Width="46" Height="46" CornerRadius="14" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Left" BorderBrush="{DynamicResource Accent3}" BorderThickness="1">
+                            <TextBlock Text="&#xE767;" Style="{StaticResource Ico}" Foreground="{DynamicResource Accent3}" FontSize="19" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Custom death sound" Style="{StaticResource H2}" FontSize="16" Margin="0,16,0,0"/>
+                        <TextBlock x:Name="SoundState" Text="Default" Style="{StaticResource Sub}" Margin="0,2,0,16"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Neon}" Content="Choose OGG / MP3" Click="Sound_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource Ghost}" Content="Reset" Click="SoundReset_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22">
+                    <StackPanel>
+                        <Border Width="46" Height="46" CornerRadius="14" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Left" BorderBrush="{DynamicResource Accent2}" BorderThickness="1">
+                            <TextBlock Text="&#xE8D2;" Style="{StaticResource Ico}" Foreground="{DynamicResource Accent2}" FontSize="19" HorizontalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Custom font" Style="{StaticResource H2}" FontSize="16" Margin="0,16,0,0"/>
+                        <TextBlock x:Name="FontState" Text="Default" Style="{StaticResource Sub}" Margin="0,2,0,16"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource Neon}" Content="Choose font" Click="Font_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource Ghost}" Content="Reset" Click="FontReset_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ContentControl>
+            </UniformGrid>
+
+            <TextBlock Text="YOUR FILES" Style="{StaticResource Caps}"/>
+            <ContentControl Style="{StaticResource Glass}" Padding="24,22">
+                <StackPanel>
+                    <TextBlock Text="Mods folder" Style="{StaticResource H2}" FontSize="16"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,0"
+                               Text="Everything in this folder is copied into the Roblox folder on launch, using the same structure as Roblox. Example: content\sounds\oof.ogg replaces the death sound."/>
+                    <WrapPanel Margin="0,18,0,0">
+                        <Button Style="{StaticResource Neon}" Click="OpenMods_Click" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8B7;" Style="{StaticResource Ico}" FontSize="13" Foreground="White"/>
+                                <TextBlock Text="Open mods folder" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource GlassBtn}" Click="OpenRoblox_Click" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE838;" Style="{StaticResource Ico}" FontSize="13"/>
+                                <TextBlock Text="Browse Roblox files" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource GlassBtn}" Click="ImportOther_Click" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8B5;" Style="{StaticResource Ico}" FontSize="13"/>
+                                <TextBlock Text="Import from Bloxstrap" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource Danger}" Content="Delete all mods" Click="ClearMods_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </ContentControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,133 @@
+<UserControl x:Class="CrypTrap.Pages.VersionsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CrypTrap.Controls">
+    <Grid Margin="40,6,40,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Versions &amp; Downgrade" Style="{StaticResource H1}"/>
+            <TextBlock Text="Always run the newest Roblox, or pin any version you want, including older ones." Style="{StaticResource Sub}" Margin="0,4,0,16"/>
+        </StackPanel>
+
+        <ContentControl Grid.Row="1" Style="{StaticResource Glass}" Margin="0,0,0,14" Padding="24,20">
+            <StackPanel>
+                <DockPanel>
+                    <Border DockPanel.Dock="Left" Style="{StaticResource SegmentHost}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="ModeLatest" Style="{StaticResource Segment}" GroupName="vmode" Content="Always latest" Checked="Mode_Changed"/>
+                            <RadioButton x:Name="ModePinned" Style="{StaticResource Segment}" GroupName="vmode" Content="Pinned version" Checked="Mode_Changed"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Margin="18,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="ActiveText" Text="Active: ..." FontWeight="SemiBold"/>
+                        <TextBlock x:Name="LatestText" Text="Latest on Roblox: ..." Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <DockPanel Margin="0,18,0,0">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
+                        <Button x:Name="DownloadBtn" Style="{StaticResource Neon}" Click="Download_Click" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE896;" Style="{StaticResource Ico}" FontSize="13" Foreground="White"/>
+                                <TextBlock Text="Download" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource GlassBtn}" Click="Pin_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE718;" Style="{StaticResource Ico}" FontSize="13"/>
+                                <TextBlock Text="Pin" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBox x:Name="VersionBox" Tag="Enter a version, e.g. version-b130242ed064436f" FontFamily="Cascadia Mono, Consolas"/>
+                </DockPanel>
+
+                <DockPanel x:Name="ProgressArea" Margin="0,16,0,0" Visibility="Collapsed">
+                    <Grid DockPanel.Dock="Left" Width="46" Height="46">
+                        <c:RingProgress x:Name="Ring" Thickness="4"/>
+                        <TextBlock x:Name="PercentText" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <TextBlock x:Name="ProgressText" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                </DockPanel>
+                <TextBlock Style="{StaticResource Sub}" Margin="0,14,0,0" Foreground="{DynamicResource Faint}"
+                           Text="Heads up: Roblox often blocks versions that are too old. Downgrades usually only work for a short time after an update."/>
+            </StackPanel>
+        </ContentControl>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource GlassStatic}" Padding="16">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="4,0,0,12">
+                        <TextBox x:Name="Search" DockPanel.Dock="Right" Width="180" Tag="Search..." TextChanged="Search_Changed" Padding="10,7"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="All known versions" Style="{StaticResource H2}"/>
+                            <TextBlock x:Name="AllCount" Text="Loading..." Style="{StaticResource Sub}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ListBox x:Name="AllList" Style="{StaticResource CleanList}" ItemContainerStyle="{StaticResource CleanItem}"
+                             SelectionChanged="All_Selected" VirtualizingPanel.ScrollUnit="Pixel">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Right" CornerRadius="8" Padding="9,3" Background="#2234D399" BorderBrush="#5534D399" BorderThickness="1" VerticalAlignment="Center"
+                                            Visibility="{Binding Installed, Converter={StaticResource BoolVis}}">
+                                        <TextBlock Text="Installed" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Success}"/>
+                                    </Border>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Guid}" FontFamily="Cascadia Mono, Consolas" FontSize="13"/>
+                                        <TextBlock Style="{StaticResource Sub}" FontSize="11.5">
+                                            <Run Text="{Binding DateText, Mode=OneWay}"/>
+                                            <Run Text="  ·  "/>
+                                            <Run Text="{Binding FileVersion, Mode=OneWay}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource GlassStatic}" Padding="16">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Margin="4,0,0,12">
+                        <TextBlock Text="Installed" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="InstalledCount" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                    <TextBlock x:Name="InstalledEmpty" DockPanel.Dock="Top" Text="Nothing installed yet." Style="{StaticResource Sub}" Margin="4,0,0,0"/>
+                    <ListBox x:Name="InstalledList" Style="{StaticResource CleanList}" ItemContainerStyle="{StaticResource CleanItem}" c:Anim.StaggerItems="True">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource Ghost}" Click="UseInstalled_Click" Tag="{Binding Guid}" ToolTip="Pin this version" Padding="8,6">
+                                            <TextBlock Text="&#xE718;" Style="{StaticResource Ico}" FontSize="13"/>
+                                        </Button>
+                                        <Button Style="{StaticResource Ghost}" Click="DeleteInstalled_Click" Tag="{Binding Guid}" ToolTip="Delete" Padding="8,6">
+                                            <TextBlock Text="&#xE74D;" Style="{StaticResource Ico}" FontSize="13" Foreground="#FB7185"/>
+                                        </Button>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Guid}" FontFamily="Cascadia Mono, Consolas" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Info}" Style="{StaticResource Sub}" FontSize="11.5"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,66 @@
+# CrypTrap
+
+A fast, free Roblox launcher for Windows. One single EXE, no installer. An alternative to Bloxstrap, Fishstrap and Voidstrap.
+
+> CrypTrap is an unofficial third-party tool. It is not affiliated with or endorsed by Roblox Corporation.
+
+## Features
+
+- **Install and update**: downloads the latest Roblox version automatically
+- **Versions**: download, pin and delete old versions (downgrade)
+- **Accounts**: several Roblox accounts, log in via browser or paste a token. Tokens are encrypted with Windows DPAPI and stay on your PC
+- **Groups and multi-instance**: start several accounts at once, same server or separate servers with a delay
+- **Home, Servers, Library**: game search, discover lists, server browser (join by Job ID, hide full servers, invite links), favorites and recent games
+- **Stats**: playtime per day, top games, longest session
+- **Tweaks**: FastFlags, one-click profiles (Default, Performance, Quality, Potato), FPS limit, graphics quality, MSAA, rendering API, custom FastFlags (JSON), CPU boost
+- **Mods**: swap cursor, death sound, font or any game file, with automatic backup and restore
+- **Import** mods and FastFlags from Bloxstrap, Fishstrap and Voidstrap
+- **Discord Rich Presence** with join and view-game buttons
+- **Tray icon**, start with Windows, close to tray, break reminder, default launcher for Roblox links
+- 9 color themes, settings backup, log file
+
+The full feature list is in [CrypTrap-updates.txt](CrypTrap-updates.txt).
+
+## Download
+
+Get the latest `CrypTrap.exe` from the [Releases page](https://github.com/D3f4ultscript/CrypTrap/releases). No installation needed, just run it.
+
+Requirements: Windows 10/11 (64-bit). The browser login needs the Microsoft Edge WebView2 runtime (included in Windows 11).
+
+## Build from source
+
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) on Windows.
+
+```powershell
+git clone https://github.com/D3f4ultscript/CrypTrap.git
+cd CrypTrap
+dotnet build -c Debug
+```
+
+Single-file release build:
+
+```powershell
+dotnet publish -c Release -o publish
+```
+
+The result is `publish/CrypTrap.exe`.
+
+## Project layout
+
+| Folder | Content |
+| --- | --- |
+| `Pages/` | One page per tab (Home, Servers, Library, Stats, Versions, Accounts, Tweaks, Mods, Settings) |
+| `Services/` | Logic: Roblox install, launching, accounts, FastFlags, mods, Discord, game info |
+| `Controls/` | Custom WPF controls and animations |
+| `Themes/` | Colors and styles |
+| `Assets/` | Icons |
+
+Your data is stored in `%LocalAppData%\CrypTrap`.
+
+## Contributing
+
+Pull requests and issues are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). For security problems, read [SECURITY.md](SECURITY.md) first.
+
+## License
+
+[MIT](LICENSE)

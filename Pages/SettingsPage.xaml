@@ -1,0 +1,338 @@
+﻿<UserControl x:Class="CrypTrap.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CrypTrap.Controls">
+    <Grid Margin="40,6,40,26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,16">
+            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="TabGeneral" Style="{StaticResource Segment}" GroupName="set" Content="General" IsChecked="True" Checked="Tab_Changed"/>
+                    <RadioButton x:Name="TabStorage" Style="{StaticResource Segment}" GroupName="set" Content="Storage" Checked="Tab_Changed"/>
+                    <RadioButton x:Name="TabLogs" Style="{StaticResource Segment}" GroupName="set" Content="Logs" Checked="Tab_Changed"/>
+                    <RadioButton x:Name="TabAbout" Style="{StaticResource Segment}" GroupName="set" Content="About" Checked="Tab_Changed"/>
+                </StackPanel>
+            </Border>
+            <StackPanel>
+                <TextBlock Text="Settings" Style="{StaticResource H1}"/>
+                <TextBlock Text="Make CrypTrap yours." Style="{StaticResource Sub}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </DockPanel>
+
+        <!-- General -->
+        <ScrollViewer x:Name="GeneralView" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,6,0" c:Anim.Stagger="True">
+                <TextBlock Text="THEME" Style="{StaticResource Caps}" Margin="4,0,0,10"/>
+                <ContentControl Style="{StaticResource Glass}" Padding="22,18">
+                    <StackPanel>
+                        <ItemsControl x:Name="ThemeList">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <DockPanel Margin="0,16,0,0">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ReduceMotion}" Click="Motion_Click"/>
+                            <StackPanel>
+                                <TextBlock Text="Reduce motion" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Turns off background and page animations." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </ContentControl>
+
+                <TextBlock Text="BEHAVIOR" Style="{StaticResource Caps}"/>
+                <UniformGrid Columns="2" Margin="-5,0">
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding MinimizeOnLaunch}"/>
+                            <StackPanel>
+                                <TextBlock Text="Minimize on launch" Style="{StaticResource H2}"/>
+                                <TextBlock Text="CrypTrap stays open but minimizes when Roblox starts." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding CloseToTray}"/>
+                            <StackPanel>
+                                <TextBlock Text="Close to tray" Style="{StaticResource H2}"/>
+                                <TextBlock Text="The X button hides CrypTrap next to the clock." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ShowToasts}"/>
+                            <StackPanel>
+                                <TextBlock Text="Notifications" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Small popups in the bottom right corner." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding SaveHistory}"/>
+                            <StackPanel>
+                                <TextBlock Text="Save play history" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Needed for Library history and Stats." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ServerLocation}"/>
+                            <StackPanel>
+                                <TextBlock Text="Server location" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Shows which city your server is in." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding MultiInstance}"/>
+                            <StackPanel>
+                                <TextBlock Text="Multi-instance" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Run several Roblox windows at once." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding AskAccount}"/>
+                            <StackPanel>
+                                <TextBlock Text="Ask which account to use" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Every time Roblox starts, choose an account or a group first." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <ComboBox x:Name="JoinBox" DockPanel.Dock="Right" Width="210" VerticalAlignment="Center" SelectionChanged="Join_Changed">
+                                <ComboBoxItem Content="Roblox decides" Tag="default"/>
+                                <ComboBoxItem Content="Best ping (nearest region)" Tag="ping"/>
+                                <ComboBoxItem Content="Fewest players" Tag="fewest"/>
+                                <ComboBoxItem Content="Most players" Tag="most"/>
+                                <ComboBoxItem Content="Random server" Tag="random"/>
+                            </ComboBox>
+                            <StackPanel>
+                                <TextBlock Text="Which server to join" Style="{StaticResource H2}"/>
+                                <TextBlock Text="When you start a game without a fixed server, CrypTrap picks one for you." Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox x:Name="AutoStart" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="AutoStart_Click"/>
+                            <StackPanel>
+                                <TextBlock Text="Start with Windows" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Starts quietly in the tray when you log in." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding KillRobloxOnExit}"/>
+                            <StackPanel>
+                                <TextBlock Text="Close Roblox on exit" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Exiting CrypTrap also closes all Roblox windows." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                </UniformGrid>
+                <ContentControl Style="{StaticResource GlassRow}">
+                    <DockPanel>
+                        <ComboBox x:Name="BreakBox" DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" SelectionChanged="Break_Changed">
+                            <ComboBoxItem Content="Off" Tag="0"/>
+                            <ComboBoxItem Content="Every 30 minutes" Tag="30"/>
+                            <ComboBoxItem Content="Every hour" Tag="60"/>
+                            <ComboBoxItem Content="Every 2 hours" Tag="120"/>
+                            <ComboBoxItem Content="Every 3 hours" Tag="180"/>
+                        </ComboBox>
+                        <StackPanel>
+                            <TextBlock Text="Break reminder" Style="{StaticResource H2}"/>
+                            <TextBlock Text="A small popup reminds you to take a break while you play." Style="{StaticResource Sub}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </ContentControl>
+
+                <TextBlock Text="DISCORD" Style="{StaticResource Caps}"/>
+                <UniformGrid Columns="2" Margin="-5,0">
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordRpc}"/>
+                            <StackPanel>
+                                <TextBlock Text="Rich presence" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Show CrypTrap and play time on Discord." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowRoblox}"/>
+                            <StackPanel>
+                                <TextBlock Text="Show Roblox" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Adds a small Roblox logo to your status." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowGame}"/>
+                            <StackPanel>
+                                <TextBlock Text="Show game" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Shows the game name and icon. Needed for the 'View game' button." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowButtons}"/>
+                            <StackPanel>
+                                <TextBlock Text="'View game' button" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Friends can open the game page from your status." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordJoinButton}"/>
+                            <StackPanel>
+                                <TextBlock Text="'Join server' button" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Friends can join your exact server from Discord." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowLocation}"/>
+                            <StackPanel>
+                                <TextBlock Text="Show server city" Style="{StaticResource H2}"/>
+                                <TextBlock Text="Shows where your server is in your status." Style="{StaticResource Sub}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                </UniformGrid>
+
+                <TextBlock Text="DEFAULT LAUNCHER" Style="{StaticResource Caps}"/>
+                <ContentControl Style="{StaticResource Glass}" Padding="22,20">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource Neon}" Content="Make default" Click="Register_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource GlassBtn}" Content="Restore Roblox" Click="Unregister_Click"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="DefaultDot" Width="9" Height="9" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="DefaultText" Style="{StaticResource H2}" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,5,20,0"
+                                       Text="When CrypTrap is the default, clicking Play on roblox.com also goes through CrypTrap. Keep CrypTrap.exe in a fixed place for this."/>
+                        </StackPanel>
+                    </DockPanel>
+                </ContentControl>
+
+                <TextBlock Text="BACKUP" Style="{StaticResource Caps}"/>
+                <ContentControl Style="{StaticResource Glass}" Padding="22,20">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource GlassBtn}" Content="Export" Click="Export_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource GlassBtn}" Content="Import" Click="Import_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource Danger}" Content="Reset all" Click="Reset_Click"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Settings backup" Style="{StaticResource H2}"/>
+                            <TextBlock Text="Save all settings and FastFlags to a file, e.g. for a new PC." Style="{StaticResource Sub}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </ContentControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Storage -->
+        <ScrollViewer x:Name="StorageView" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <StackPanel Margin="0,0,6,0">
+                <ContentControl Style="{StaticResource Glass}" Padding="30,26">
+                    <DockPanel>
+                        <Button x:Name="CleanAllBtn" DockPanel.Dock="Right" Style="{StaticResource Neon}" Click="CleanAll_Click" VerticalAlignment="Center" Padding="24,13">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74D;" Style="{StaticResource Ico}" FontSize="14" Foreground="White"/>
+                                <TextBlock Text="Clean everything" Margin="10,0,0,0" FontSize="14"/>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="CAN BE FREED" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentGradient}"/>
+                            <TextBlock x:Name="CleanTotal" Text="..." FontSize="40" FontWeight="Bold"/>
+                            <TextBlock Text="Your settings, mods and the version in use always stay." Style="{StaticResource Sub}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </ContentControl>
+                <ItemsControl x:Name="CleanList" Margin="0,14,0,0" c:Anim.StaggerItems="True">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Style="{StaticResource GlassRow}">
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Width="44" Height="44" CornerRadius="13" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource Accent1}" BorderThickness="1" Margin="0,0,16,0">
+                                        <TextBlock Text="{Binding Icon}" Style="{StaticResource Ico}" FontSize="17" Foreground="{DynamicResource Accent1}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GlassBtn}" Content="Clean" Click="CleanOne_Click" Tag="{Binding}" VerticalAlignment="Center"/>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding SizeText}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource H2}"/>
+                                        <TextBlock Text="{Binding Desc}" Style="{StaticResource Sub}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </ContentControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Logs -->
+        <DockPanel x:Name="LogsView" Grid.Row="1" Visibility="Collapsed">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                <Button Style="{StaticResource GlassBtn}" Click="CopyLog_Click" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8C8;" Style="{StaticResource Ico}" FontSize="12"/>
+                        <TextBlock Text="Copy" Margin="7,0,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource GlassBtn}" Click="OpenLog_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8A7;" Style="{StaticResource Ico}" FontSize="12"/>
+                        <TextBlock Text="Open log file" Margin="7,0,0,0"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <TextBox x:Name="LogBox" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                     FontFamily="Cascadia Mono, Consolas" FontSize="12" Padding="16,14" Background="{DynamicResource GlassFill}" VerticalContentAlignment="Top"/>
+        </DockPanel>
+
+        <!-- About -->
+        <StackPanel x:Name="AboutView" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Grid Width="170" Height="170" HorizontalAlignment="Center">
+                <Ellipse Fill="{DynamicResource AccentGradientDiag}" Margin="30" Opacity="0.7">
+                    <Ellipse.Effect><BlurEffect Radius="50"/></Ellipse.Effect>
+                </Ellipse>
+                <Image Source="/Assets/icon.png" Width="110" Height="110" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Grid>
+            <TextBlock HorizontalAlignment="Center" FontSize="36" FontWeight="Bold">
+                <Run Text="Cryp"/><Run Text="Trap" Foreground="{DynamicResource AccentGradient}"/>
+            </TextBlock>
+            <TextBlock x:Name="AboutVersion" HorizontalAlignment="Center" Style="{StaticResource Sub}" FontSize="13" Margin="0,4,0,0"/>
+            <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Text="A fast, free Roblox launcher." Margin="0,14,0,0"/>
+            <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Foreground="{DynamicResource Faint}" Text="Not affiliated with Roblox Corporation." Margin="0,4,0,0"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
+                <Button Style="{StaticResource GlassBtn}" Content="Open data folder" Click="Data_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource GlassBtn}" Content="Roblox logs folder" Click="RobloxLogs_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource GlassBtn}" Content="Roblox screenshots" Click="Screenshots_Click"/>
+            </StackPanel>
+            <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Foreground="{DynamicResource Faint}" Margin="0,22,0,0"
+                       Text="Shortcuts:  Ctrl+1 to Ctrl+8 switch tabs  ·  Ctrl+Enter launches Roblox"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

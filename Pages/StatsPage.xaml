@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="CrypTrap.Pages.StatsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:CrypTrap.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,6,40,34" c:Anim.Stagger="True">
+            <TextBlock Text="Stats" Style="{StaticResource H1}"/>
+            <TextBlock Text="How much you play, what you play and when. Based on games launched through CrypTrap." Style="{StaticResource Sub}" Margin="0,4,0,18"/>
+
+            <UniformGrid Columns="4" Margin="-6,0">
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22,20">
+                    <StackPanel>
+                        <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentGradientDiag}" HorizontalAlignment="Left">
+                            <TextBlock Text="&#xE916;" Style="{StaticResource Ico}" Foreground="White" HorizontalAlignment="Center" FontSize="17"/>
+                        </Border>
+                        <TextBlock x:Name="TotalTime" Text="0m" FontSize="32" FontWeight="Bold" Margin="0,16,0,0"/>
+                        <TextBlock Text="Total playtime" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22,20">
+                    <StackPanel>
+                        <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentGradientDiag}" HorizontalAlignment="Left">
+                            <TextBlock Text="&#xE768;" Style="{StaticResource Ico}" Foreground="White" HorizontalAlignment="Center" FontSize="16"/>
+                        </Border>
+                        <TextBlock x:Name="Sessions" Text="0" FontSize="32" FontWeight="Bold" Margin="0,16,0,0"/>
+                        <TextBlock Text="Sessions" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22,20">
+                    <StackPanel>
+                        <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentGradientDiag}" HorizontalAlignment="Left">
+                            <TextBlock Text="&#xE7FC;" Style="{StaticResource Ico}" Foreground="White" HorizontalAlignment="Center" FontSize="17"/>
+                        </Border>
+                        <TextBlock x:Name="Games" Text="0" FontSize="32" FontWeight="Bold" Margin="0,16,0,0"/>
+                        <TextBlock Text="Different games" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Style="{StaticResource Glass}" Margin="6" Padding="22,20">
+                    <StackPanel>
+                        <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentGradientDiag}" HorizontalAlignment="Left">
+                            <TextBlock Text="&#xE735;" Style="{StaticResource Ico}" Foreground="White" HorizontalAlignment="Center" FontSize="16"/>
+                        </Border>
+                        <TextBlock x:Name="Longest" Text="0m" FontSize="32" FontWeight="Bold" Margin="0,16,0,0"/>
+                        <TextBlock Text="Longest session" Style="{StaticResource Sub}"/>
+                    </StackPanel>
+                </ContentControl>
+            </UniformGrid>
+
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <ContentControl Style="{StaticResource Glass}" Padding="24,20">
+                    <StackPanel>
+                        <TextBlock Text="Top games" Style="{StaticResource H2}" FontSize="17"/>
+                        <TextBlock Text="By total time played" Style="{StaticResource Sub}" Margin="0,2,0,16"/>
+                        <StackPanel x:Name="TopList"/>
+                        <TextBlock x:Name="TopEmpty" Text="No data yet." Style="{StaticResource Sub}" Visibility="Collapsed"/>
+                    </StackPanel>
+                </ContentControl>
+                <ContentControl Grid.Column="2" Style="{StaticResource Glass}" Padding="24,20">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock x:Name="WeekTotal" DockPanel.Dock="Right" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Accent1}" VerticalAlignment="Top"/>
+                            <StackPanel>
+                                <TextBlock Text="Last 7 days" Style="{StaticResource H2}" FontSize="17"/>
+                                <TextBlock Text="Minutes played per day" Style="{StaticResource Sub}" Margin="0,2,0,16"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <Grid x:Name="Week" Height="220"/>
+                    </StackPanel>
+                </ContentControl>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

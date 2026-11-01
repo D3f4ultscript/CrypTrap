@@ -1,0 +1,25 @@
+## Build output
+bin/
+obj/
+Release/
+publish/
+*.exe
+
+## Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.csproj.user
+.vscode/
+
+## Claude Code (local settings)
+.claude/
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Logs
+*.log

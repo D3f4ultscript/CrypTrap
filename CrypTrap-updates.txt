@@ -1,0 +1,49 @@
+ADDED:
+Eigener Roblox Launcher - Schnell, kostenlos, eine einzelne EXE ohne Installation
+Install und Update - Holt automatisch die neueste Roblox Version
+Versions - Alte Versionen herunterladen, anpinnen und loeschen (Downgrade)
+Accounts - Mehrere Roblox Accounts, Login ueber Browser oder Token einfuegen
+Account Tokens - Verschluesselt nur auf deinem PC gespeichert
+Gruppen - Mehrere Accounts gleichzeitig starten (gleicher Server oder jeder eigener Server, mit Delay)
+Launch as - Waehle oben rechts mit welchem Account oder welcher Gruppe gestartet wird
+Ask which account - Fragt bei jedem Start welcher Account genutzt wird
+Multi-Instance - Mehrere Roblox Fenster gleichzeitig
+Home - Spiel starten, Now Playing mit Rejoin, Server Hop und Invite-Link
+Servers - Spielsuche per Name, Discover Listen (Trending, Most Played usw.)
+Server Browser - Oeffentliche Server, Join per Job-ID, Hide Full, Invite-Link
+Library - Favoriten und zuletzt gespielte Spiele
+Stats - Spielzeit pro Tag, Top Games, laengste Session, Anzahl Sessions
+Verlauf - Speichert was du gespielt hast (abschaltbar)
+Desktop Verknuepfung - Pro Spiel mit Spiel-Icon
+Tweaks - FastFlags, Grafik und Performance, wird bei jedem Start automatisch angewendet
+One-Click Profile - Default, Performance, Quality, Potato
+FPS Limit - Bis unlimitiert
+Grafik Qualitaet - Erzwingen von 1 (Potato) bis 21 (Ultra)
+Texture Quality, Anti-Aliasing (MSAA), Rendering API
+Performance Tweaks - Low Detail Meshes, No Grass, Gray Sky, Freeze Lighting
+No DPI Scaling - Scharfe UI auf High-DPI Bildschirmen
+Custom FastFlags - Eigene Flags hinzufuegen oder per JSON einfuegen
+Nur erlaubte FastFlags - Alles was Roblox noch akzeptiert
+CPU Boost - Gibt Roblox hoehere CPU Prioritaet
+Fenster Modus - Fullscreen oder normales Fenster
+Mods - Cursor, Todessound, Schrift oder beliebige Spieldateien tauschen
+Mods Backup - Originale werden gesichert und wieder hergestellt
+Cursor Groesse - Slider 8 bis 64 px, Klickpunkt stimmt, PNG und .cur
+Todessound - OGG und MP3
+Import von Bloxstrap, Fishstrap und Voidstrap - Mods und FastFlags
+Discord Status - Zeigt CrypTrap und Spielzeit
+Discord Join Button - Freunde koennen deinem Server beitreten
+Discord View Game Button, Spielname und Icon, Server Stadt (jeweils abschaltbar)
+Server Standort - Popup in welcher Stadt dein Server ist
+Tray Icon - Favoriten Menue, letzten Server rejoinen
+Start mit Windows - Startet leise im Tray
+Close to Tray - X versteckt CrypTrap neben der Uhr
+Minimize on Launch - Minimiert sich wenn Roblox startet
+Roblox beim Beenden schliessen (optional)
+Pausen Erinnerung - Popup waehrend du spielst
+Standard Launcher - Roblox Links oeffnen mit CrypTrap, jederzeit zurueck zu Roblox
+Cleaner - Gibt alten Speicher frei
+9 Farbthemen, Splash, Reduce Motion
+Tastenkuerzel - Strg+1 bis 9 wechselt Tabs, Strg+Enter startet Roblox
+Settings Backup - Alle Einstellungen und FastFlags als Datei speichern
+Log Datei - Zum Fehler suchen
