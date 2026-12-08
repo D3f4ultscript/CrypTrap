@@ -84,14 +84,20 @@ public static class RobloxService
 
     public static bool LooksValid(string guid) => Regex.IsMatch(guid, "^version-[0-9a-f]{16}$");
 
+    private static string? _latestCache;
+    private static DateTime _latestAt;
+
     public static async Task<string> GetLatestVersionAsync()
     {
+        if (_latestCache != null && DateTime.UtcNow - _latestAt < TimeSpan.FromSeconds(30)) return _latestCache;
         var json = await Http.GetStringAsync("https://clientsettingscdn.roblox.com/v2/client-version/WindowsPlayer");
         using var doc = JsonDocument.Parse(json);
         var guid = doc.RootElement.GetProperty("clientVersionUpload").GetString()
             ?? throw new Exception("Roblox did not return a version");
         var ver = doc.RootElement.TryGetProperty("version", out var v) ? v.GetString() ?? "" : "";
         RememberVersion(guid, ver);
+        _latestCache = guid;
+        _latestAt = DateTime.UtcNow;
         return guid;
     }
 
@@ -200,7 +206,7 @@ public static class RobloxService
 
         long total = Math.Max(1, packages.Sum(p => p.CompressedSize));
         long done = 0;
-        var gate = new SemaphoreSlim(4);
+        var gate = new SemaphoreSlim(8);
         var tasks = packages.Select(async pkg =>
         {
             await gate.WaitAsync(ct);

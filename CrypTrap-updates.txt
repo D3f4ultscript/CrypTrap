@@ -47,3 +47,12 @@ Cleaner - Gibt alten Speicher frei
 Tastenkuerzel - Strg+1 bis 9 wechselt Tabs, Strg+Enter startet Roblox
 Settings Backup - Alle Einstellungen und FastFlags als Datei speichern
 Log Datei - Zum Fehler suchen
+
+CHANGED:
+Schneller Start - Klick auf Play auf roblox.com startet Roblox jetzt in ca. 0,25 Sekunden statt bis zu 1,8 Sekunden
+Start-Fenster - Das kleine Lade-Fenster erscheint nur noch, wenn der Start laenger dauert (Download, Login)
+Account Login - Das Login-Ticket wird schon waehrend der Vorbereitung geholt, nicht erst danach
+Downloads - 8 Pakete gleichzeitig statt 4, neue Versionen laden schneller
+Versions Check - Wird 30 Sekunden gemerkt, spart eine Anfrage beim Start
+Kleinere Start-Zeit - Programm ist jetzt vorkompiliert (ReadyToRun)
+Tray Icon - Wird erst nach dem Roblox-Start aufgebaut

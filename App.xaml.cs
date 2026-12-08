@@ -42,20 +42,25 @@ public partial class App : Application
             Settings.Load();
             ApplyTheme(Settings.Current.Theme);
             Launcher.SessionsChanged += () => Dispatcher.BeginInvoke(OnSessionsChanged);
-            Tray.Create(
-                open: () => Dispatcher.BeginInvoke(ShowMain),
-                launch: () => Dispatcher.BeginInvoke(() => LaunchFromTray(null)),
-                kill: () => RobloxService.KillAll(),
-                exit: () => Dispatcher.BeginInvoke(ExitApp),
-                favorites: () => Favorites.Load().Take(12)
-                    .Select(f => (f.Name, (Action)(() => Dispatcher.BeginInvoke(() => LaunchFromTray(RobloxService.DeeplinkFor(f.PlaceId))))))
-                    .ToList(),
-                last: () =>
-                {
-                    var h = History.Load().FirstOrDefault();
-                    if (h == null) return null;
-                    return (h.Name, () => Dispatcher.BeginInvoke(() => LaunchFromTray(RobloxService.DeeplinkFor(h.PlaceId, h.JobId))));
-                });
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+            {
+                if (_exiting) return;
+                Tray.Create(
+                    open: () => Dispatcher.BeginInvoke(ShowMain),
+                    launch: () => Dispatcher.BeginInvoke(() => LaunchFromTray(null)),
+                    kill: () => RobloxService.KillAll(),
+                    exit: () => Dispatcher.BeginInvoke(ExitApp),
+                    favorites: () => Favorites.Load().Take(12)
+                        .Select(f => (f.Name, (Action)(() => Dispatcher.BeginInvoke(() => LaunchFromTray(RobloxService.DeeplinkFor(f.PlaceId))))))
+                        .ToList(),
+                    last: () =>
+                    {
+                        var h = History.Load().FirstOrDefault();
+                        if (h == null) return null;
+                        return (h.Name, () => Dispatcher.BeginInvoke(() => LaunchFromTray(RobloxService.DeeplinkFor(h.PlaceId, h.JobId))));
+                    });
+                UpdateTrayText();
+            });
             _breakTimer.Tick += (_, _) => CheckBreak();
             _breakTimer.Start();
             SingleInstance.Listen(args => Dispatcher.BeginInvoke(() => HandleArgs(args, false)));
@@ -129,9 +134,7 @@ public partial class App : Application
             return;
         }
 
-        var win = new LaunchWindow();
-        win.Show();
-        await win.RunAsync(uri);
+        await LaunchWindow.RunAsync(uri);
         TryShutdown();
     }
 
@@ -154,10 +157,15 @@ public partial class App : Application
         Shell.Activate();
     }
 
-    private void OnSessionsChanged()
+    private static void UpdateTrayText()
     {
         var n = Launcher.ActiveSessions;
         Tray.SetText(n == 0 ? "CrypTrap" : $"CrypTrap · Roblox running ({n})");
+    }
+
+    private void OnSessionsChanged()
+    {
+        UpdateTrayText();
         TryShutdown();
     }
 
@@ -165,6 +173,7 @@ public partial class App : Application
     {
         if (_exiting) return;
         if (Launcher.ActiveSessions > 0) return;
+        if (LaunchWindow.Launching > 0) return;
         if (Shell != null) return;
         if (Windows.OfType<LaunchWindow>().Any(w => w.IsVisible)) return;
         ExitApp();
