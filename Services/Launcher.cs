@@ -70,13 +70,23 @@ public static class Launcher
         try
         {
             Settings.Save();
+            Task<string>? ticketTask = null;
+            var ticketAt = DateTime.UtcNow;
+            if (account != null && !string.IsNullOrWhiteSpace(uri))
+            {
+                ticketTask = Accounts.BuildUriAsync(account, uri);
+                _ = ticketTask.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+            }
             var guid = await PrepareAsync(progress);
             if (Settings.Current.MultiInstance || account != null) HoldSingleton();
             else ReleaseSingleton();
             if (account != null)
             {
                 progress.Report(("Logging in as " + account.Title + "...", 100));
-                uri = await Accounts.BuildUriAsync(account, uri);
+                // A login ticket expires quickly, so after a longer wait ask for a fresh one.
+                uri = ticketTask != null && DateTime.UtcNow - ticketAt < TimeSpan.FromSeconds(20)
+                    ? await ticketTask
+                    : await Accounts.BuildUriAsync(account, uri);
             }
             var started = DateTime.Now;
             progress.Report(("Launching Roblox...", 100));
