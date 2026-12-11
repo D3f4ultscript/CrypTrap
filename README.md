@@ -17,9 +17,7 @@ A fast, free Roblox launcher for Windows. One single EXE, no installer. An alter
 - **Import** mods and FastFlags from Bloxstrap, Fishstrap and Voidstrap
 - **Discord Rich Presence** with join and view-game buttons
 - **Tray icon**, start with Windows, close to tray, break reminder, default launcher for Roblox links
-- 9 color themes, settings backup, log file
-
-The full feature list is in [CrypTrap-updates.txt](CrypTrap-updates.txt).
+- 10 color themes (including a flat, glow-free Default), settings backup, log file
 
 ## Download
 
