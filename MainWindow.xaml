@@ -66,7 +66,7 @@
 
                 <StackPanel x:Name="LeftBar" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
                     <Grid Width="38" Height="38">
-                        <Ellipse Fill="{DynamicResource AccentGradientDiag}" Opacity="0.5" Margin="2">
+                        <Ellipse Fill="{DynamicResource GlowDiag}" Opacity="0.5" Margin="2">
                             <Ellipse.Effect><BlurEffect Radius="14"/></Ellipse.Effect>
                         </Ellipse>
                         <Image Source="/Assets/icon.png" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -75,8 +75,16 @@
                         <TextBlock FontSize="19" FontWeight="Bold">
                             <Run Text="Cryp"/><Run Text="Trap" Foreground="{DynamicResource AccentGradient}"/>
                         </TextBlock>
-                        <TextBlock x:Name="AppVersion" Text="v1.0.0" FontSize="10.5" Foreground="{DynamicResource Faint}"/>
+                        <TextBlock x:Name="AppVersion" Text="v1.1.0" FontSize="10.5" Foreground="{DynamicResource Faint}"/>
                     </StackPanel>
+                    <Border x:Name="UserCount" Visibility="Collapsed" Margin="14,0,0,0" Padding="10,4" CornerRadius="10" VerticalAlignment="Center"
+                            Background="{DynamicResource GlassLight}" BorderBrush="{DynamicResource GlassEdge}" BorderThickness="1"
+                            ToolTip="Counted from people who turned on 'Count me in the user numbers' in Settings">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="#3DDC84" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="UserCountText" FontSize="11" Margin="7,0,0,0" Foreground="{DynamicResource Faint}"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
 
                 <Border Grid.Column="1" x:Name="NavHost" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="16" Padding="5" Margin="14,0"
@@ -84,7 +92,7 @@
                     <Grid>
                         <Border x:Name="Indicator" HorizontalAlignment="Left" CornerRadius="11" Background="{DynamicResource AccentGradient}" Width="0">
                             <Border.RenderTransform><TranslateTransform x:Name="IndicatorX"/></Border.RenderTransform>
-                            <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="0" Color="{DynamicResource AccentColor3}" Opacity="0.7"/></Border.Effect>
+                            <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="0" Color="{DynamicResource GlowColor}" Opacity="0.7"/></Border.Effect>
                         </Border>
                         <StackPanel x:Name="NavPanel" Orientation="Horizontal">
                             <RadioButton Style="{StaticResource Nav}" Content="Home" Tag="&#xE80F;" x:Name="NavHome" Checked="Nav_Checked"/>
@@ -139,7 +147,7 @@
         <Grid x:Name="Splash" Background="{DynamicResource Bg}" Visibility="Collapsed">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Grid Width="200" Height="200">
-                    <Ellipse x:Name="SplashGlow" Fill="{DynamicResource AccentGradientDiag}" Margin="40" Opacity="0">
+                    <Ellipse x:Name="SplashGlow" Fill="{DynamicResource GlowDiag}" Margin="40" Opacity="0">
                         <Ellipse.Effect><BlurEffect Radius="60"/></Ellipse.Effect>
                     </Ellipse>
                     <Ellipse x:Name="SplashRing" Stroke="{DynamicResource AccentGradientDiag}" StrokeThickness="2" Margin="30" Opacity="0" RenderTransformOrigin="0.5,0.5">

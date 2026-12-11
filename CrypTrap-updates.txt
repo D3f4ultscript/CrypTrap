@@ -43,10 +43,14 @@ Roblox beim Beenden schliessen (optional)
 Pausen Erinnerung - Popup waehrend du spielst
 Standard Launcher - Roblox Links oeffnen mit CrypTrap, jederzeit zurueck zu Roblox
 Cleaner - Gibt alten Speicher frei
-9 Farbthemen, Splash, Reduce Motion
+10 Farbthemen, Splash, Reduce Motion
 Tastenkuerzel - Strg+1 bis 9 wechselt Tabs, Strg+Enter startet Roblox
 Settings Backup - Alle Einstellungen und FastFlags als Datei speichern
 Log Datei - Zum Fehler suchen
+Open Source Hinweis - Im Tab Settings > About mit Button zum GitHub Repo
+Nutzer Zahl - Oben neben dem Titel: wie viele CrypTrap nutzen und wie viele gerade online sind
+Zaehl mich mit - Schalter in Settings, standardmaessig aus, sendet nur eine zufaellige anonyme ID
+Default Design - Nur Pink, ohne Glow, ohne Farbverlauf, ohne Leuchten im Hintergrund
 
 CHANGED:
 Schneller Start - Klick auf Play auf roblox.com startet Roblox jetzt in ca. 0,25 Sekunden statt bis zu 1,8 Sekunden

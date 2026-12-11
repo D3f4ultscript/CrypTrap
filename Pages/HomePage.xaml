@@ -79,7 +79,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid Width="104" Height="104">
-                                    <Rectangle RadiusX="18" RadiusY="18" Fill="{DynamicResource AccentGradientDiag}" Opacity="0.6" Margin="6">
+                                    <Rectangle RadiusX="18" RadiusY="18" Fill="{DynamicResource GlowDiag}" Opacity="0.6" Margin="6">
                                         <Rectangle.Effect><BlurEffect Radius="22"/></Rectangle.Effect>
                                     </Rectangle>
                                     <Rectangle RadiusX="18" RadiusY="18" Fill="#20FFFFFF"/>

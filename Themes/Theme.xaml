@@ -20,6 +20,17 @@
         <GradientStop Color="#EC4899" Offset="1"/>
     </LinearGradientBrush>
     <SolidColorBrush x:Key="AccentSoft" Color="#1A22D3EE"/>
+    <Color x:Key="GlowColor">#8B5CF6</Color>
+    <LinearGradientBrush x:Key="Glow" StartPoint="0,0.5" EndPoint="1,0.5">
+        <GradientStop Color="#22D3EE" Offset="0"/>
+        <GradientStop Color="#8B5CF6" Offset="0.5"/>
+        <GradientStop Color="#EC4899" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="GlowDiag" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#22D3EE" Offset="0"/>
+        <GradientStop Color="#8B5CF6" Offset="0.5"/>
+        <GradientStop Color="#EC4899" Offset="1"/>
+    </LinearGradientBrush>
 
     <SolidColorBrush x:Key="Bg" Color="#07070C"/>
     <SolidColorBrush x:Key="GlassFill" Color="#B80F0F18"/>
@@ -125,7 +136,7 @@
                         <Grid.RenderTransform>
                             <ScaleTransform x:Name="sc" CenterX="0" CenterY="0"/>
                         </Grid.RenderTransform>
-                        <Border x:Name="glow" CornerRadius="12" Background="{DynamicResource AccentGradient}" Opacity="0.35" Margin="4,6,4,0">
+                        <Border x:Name="glow" CornerRadius="12" Background="{DynamicResource Glow}" Opacity="0.35" Margin="4,6,4,0">
                             <Border.Effect>
                                 <BlurEffect Radius="18"/>
                             </Border.Effect>
@@ -337,7 +348,7 @@
                         <Ellipse x:Name="ring2" Stroke="{DynamicResource AccentGradientDiag}" StrokeThickness="2" RenderTransformOrigin="0.5,0.5" Opacity="0">
                             <Ellipse.RenderTransform><ScaleTransform x:Name="r2"/></Ellipse.RenderTransform>
                         </Ellipse>
-                        <Ellipse x:Name="glow" Fill="{DynamicResource AccentGradientDiag}" Margin="14" Opacity="0.55">
+                        <Ellipse x:Name="glow" Fill="{DynamicResource GlowDiag}" Margin="14" Opacity="0.55">
                             <Ellipse.Effect><BlurEffect Radius="34"/></Ellipse.Effect>
                         </Ellipse>
                         <Ellipse Fill="{DynamicResource AccentGradientDiag}" Margin="16"/>
@@ -481,7 +492,7 @@
                     <Grid Background="Transparent" Width="48" Height="26">
                         <Border x:Name="track" CornerRadius="13" Background="#1FFFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1"/>
                         <Border x:Name="on" CornerRadius="13" Background="{DynamicResource AccentGradient}" Opacity="0"/>
-                        <Border x:Name="onglow" CornerRadius="13" Background="{DynamicResource AccentGradient}" Opacity="0" Margin="2">
+                        <Border x:Name="onglow" CornerRadius="13" Background="{DynamicResource Glow}" Opacity="0" Margin="2">
                             <Border.Effect><BlurEffect Radius="12"/></Border.Effect>
                         </Border>
                         <Ellipse x:Name="knob" Width="18" Height="18" Fill="#C8C8DA" HorizontalAlignment="Left" Margin="4,0,0,0">
@@ -715,7 +726,7 @@
                             <Ellipse.RenderTransform><ScaleTransform x:Name="hs" ScaleX="0.6" ScaleY="0.6"/></Ellipse.RenderTransform>
                         </Ellipse>
                         <Ellipse Margin="4" Fill="White">
-                            <Ellipse.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="{DynamicResource AccentColor1}" Opacity="0.9"/></Ellipse.Effect>
+                            <Ellipse.Effect><DropShadowEffect BlurRadius="10" ShadowDepth="0" Color="{DynamicResource GlowColor}" Opacity="0.9"/></Ellipse.Effect>
                         </Ellipse>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -957,7 +968,7 @@
                 <ControlTemplate TargetType="Button">
                     <Grid>
                         <Grid.RenderTransform><TranslateTransform x:Name="lift"/></Grid.RenderTransform>
-                        <Border x:Name="glow" CornerRadius="16" Background="{DynamicResource AccentGradientDiag}" Opacity="0" Margin="10,24,10,24">
+                        <Border x:Name="glow" CornerRadius="16" Background="{DynamicResource GlowDiag}" Opacity="0" Margin="10,24,10,24">
                             <Border.Effect><BlurEffect Radius="24"/></Border.Effect>
                         </Border>
                         <Border x:Name="card" CornerRadius="16" Background="{DynamicResource GlassFill}" BorderBrush="{DynamicResource GlassEdge}" BorderThickness="1" Padding="8">
@@ -985,7 +996,7 @@
                                     <Grid x:Name="play" Width="48" Height="48" Opacity="0" RenderTransformOrigin="0.5,0.5" Cursor="Hand"
                                           c:Anim.IsPlayTarget="True" ToolTip="Play now">
                                         <Grid.RenderTransform><ScaleTransform x:Name="playScale" ScaleX="0.6" ScaleY="0.6"/></Grid.RenderTransform>
-                                        <Ellipse x:Name="playGlow" Fill="{DynamicResource AccentGradientDiag}" Opacity="0.55" Margin="-4">
+                                        <Ellipse x:Name="playGlow" Fill="{DynamicResource GlowDiag}" Opacity="0.55" Margin="-4">
                                             <Ellipse.Effect><BlurEffect Radius="12"/></Ellipse.Effect>
                                         </Ellipse>
                                         <Ellipse Fill="{DynamicResource AccentGradientDiag}"/>

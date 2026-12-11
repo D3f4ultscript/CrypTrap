@@ -40,7 +40,7 @@
                     <TextBlock Text="&#xE72B;" Style="{StaticResource Ico}" FontSize="13"/>
                 </Button>
                 <Grid Grid.Column="1" Width="78" Height="78">
-                    <Rectangle RadiusX="14" RadiusY="14" Fill="{DynamicResource AccentGradientDiag}" Opacity="0.55" Margin="5">
+                    <Rectangle RadiusX="14" RadiusY="14" Fill="{DynamicResource GlowDiag}" Opacity="0.55" Margin="5">
                         <Rectangle.Effect><BlurEffect Radius="18"/></Rectangle.Effect>
                     </Rectangle>
                     <Rectangle RadiusX="14" RadiusY="14" Fill="#20FFFFFF"/>
@@ -219,7 +219,7 @@
 
         <StackPanel x:Name="Empty" Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
             <Grid Width="90" Height="90" HorizontalAlignment="Center">
-                <Ellipse Fill="{DynamicResource AccentGradientDiag}" Opacity="0.35">
+                <Ellipse Fill="{DynamicResource GlowDiag}" Opacity="0.35">
                     <Ellipse.Effect><BlurEffect Radius="30"/></Ellipse.Effect>
                 </Ellipse>
                 <TextBlock Text="&#xE774;" FontFamily="{StaticResource Icons}" FontSize="40" Foreground="{DynamicResource Text}" HorizontalAlignment="Center" VerticalAlignment="Center"/>

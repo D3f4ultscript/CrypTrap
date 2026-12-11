@@ -133,7 +133,7 @@
 
         <StackPanel x:Name="Empty" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
             <Grid Width="90" Height="90" HorizontalAlignment="Center">
-                <Ellipse Fill="{DynamicResource AccentGradientDiag}" Opacity="0.35">
+                <Ellipse Fill="{DynamicResource GlowDiag}" Opacity="0.35">
                     <Ellipse.Effect><BlurEffect Radius="30"/></Ellipse.Effect>
                 </Ellipse>
                 <TextBlock x:Name="EmptyIcon" Text="&#xE734;" FontFamily="{StaticResource Icons}" FontSize="38" Foreground="{DynamicResource Text}" HorizontalAlignment="Center" VerticalAlignment="Center"/>

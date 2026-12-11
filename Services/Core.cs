@@ -101,7 +101,7 @@ public class Settings
     public bool CloseToTray { get; set; }
     public bool ShowToasts { get; set; } = true;
     public bool ReduceMotion { get; set; }
-    public string Theme { get; set; } = "neon";
+    public string Theme { get; set; } = "default";
     public int BreakReminder { get; set; }
     public bool KillRobloxOnExit { get; set; }
 
@@ -112,6 +112,8 @@ public class Settings
     public bool DiscordJoinButton { get; set; }
     public bool DiscordShowLocation { get; set; }
     public bool ServerLocation { get; set; } = true;
+    public bool ShareUsage { get; set; }
+    public string UsageId { get; set; } = "";
     public bool MultiInstance { get; set; }
     public bool SaveHistory { get; set; } = true;
     public string Priority { get; set; } = "normal";

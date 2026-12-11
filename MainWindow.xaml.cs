@@ -51,7 +51,16 @@ public partial class MainWindow : Window
         UpdateStatus();
         UpdateAccountChip();
         NavHome.IsChecked = true;
+        UsageStats.Changed += OnUsageStats;
+        Closed += (_, _) => UsageStats.Changed -= OnUsageStats;
+        UsageStats.Start();
     }
+
+    private void OnUsageStats(int online, int total) => Dispatcher.BeginInvoke(() =>
+    {
+        UserCountText.Text = $"{online:N0} online  ·  {total:N0} users";
+        UserCount.Visibility = Visibility.Visible;
+    });
 
     private void OnAccountsChanged() => Dispatcher.BeginInvoke(UpdateAccountChip);
 

@@ -93,6 +93,16 @@
                     </ContentControl>
                     <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
                         <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ShareUsage}"/>
+                            <StackPanel>
+                                <TextBlock Text="Count me in the user numbers" Style="{StaticResource H2}"/>
+                                <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap"
+                                           Text="Off by default. Sends a random anonymous ID every 2 minutes so CrypTrap can show how many people use it and how many are online. No name, account or PC data."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                        <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding MultiInstance}"/>
                             <StackPanel>
                                 <TextBlock Text="Multi-instance" Style="{StaticResource H2}"/>
@@ -315,7 +325,7 @@
         <!-- About -->
         <StackPanel x:Name="AboutView" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
             <Grid Width="170" Height="170" HorizontalAlignment="Center">
-                <Ellipse Fill="{DynamicResource AccentGradientDiag}" Margin="30" Opacity="0.7">
+                <Ellipse Fill="{DynamicResource GlowDiag}" Margin="30" Opacity="0.7">
                     <Ellipse.Effect><BlurEffect Radius="50"/></Ellipse.Effect>
                 </Ellipse>
                 <Image Source="/Assets/icon.png" Width="110" Height="110" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -331,6 +341,17 @@
                 <Button Style="{StaticResource GlassBtn}" Content="Roblox logs folder" Click="RobloxLogs_Click" Margin="0,0,8,0"/>
                 <Button Style="{StaticResource GlassBtn}" Content="Roblox screenshots" Click="Screenshots_Click"/>
             </StackPanel>
+            <Border Style="{StaticResource GlassStatic}" Padding="18,14" Margin="0,22,0,0" MaxWidth="460" HorizontalAlignment="Center">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE943;" Style="{StaticResource Ico}" FontSize="14"/>
+                        <TextBlock Text="Open source" FontWeight="SemiBold" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,12"
+                               Text="CrypTrap is free and open source. Read the code, report bugs, suggest features or contribute on GitHub."/>
+                    <Button Style="{StaticResource GlassBtn}" Content="Open GitHub repository" Click="Repo_Click" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
             <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Foreground="{DynamicResource Faint}" Margin="0,22,0,0"
                        Text="Shortcuts:  Ctrl+1 to Ctrl+8 switch tabs  ·  Ctrl+Enter launches Roblox"/>
         </StackPanel>

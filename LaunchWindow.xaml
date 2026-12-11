@@ -6,7 +6,7 @@
         AllowsTransparency="True" Background="Transparent" Foreground="{DynamicResource Text}"
         WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True" Icon="/Assets/icon.png">
     <Grid Margin="14">
-        <Border CornerRadius="20" Background="{DynamicResource AccentGradientDiag}" Opacity="0.35" Margin="10">
+        <Border CornerRadius="20" Background="{DynamicResource GlowDiag}" Opacity="0.35" Margin="10">
             <Border.Effect><BlurEffect Radius="24"/></Border.Effect>
         </Border>
         <Border CornerRadius="20" Background="#F20A0A12" BorderBrush="{DynamicResource GlassEdge}" BorderThickness="1">

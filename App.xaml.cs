@@ -5,7 +5,7 @@ using CrypTrap.Services;
 
 namespace CrypTrap;
 
-public record ThemeDef(string Key, string Name, Color C1, Color C2, Color C3);
+public record ThemeDef(string Key, string Name, Color C1, Color C2, Color C3, bool Flat = false);
 
 public partial class App : Application
 {
@@ -14,6 +14,7 @@ public partial class App : Application
 
     public static readonly ThemeDef[] Themes =
     {
+        new("default", "Default", C("#EC4899"), C("#EC4899"), C("#EC4899"), true),
         new("neon", "Neon", C("#22D3EE"), C("#EC4899"), C("#8B5CF6")),
         new("sunset", "Sunset", C("#FB923C"), C("#F43F5E"), C("#EC4899")),
         new("toxic", "Toxic", C("#A3E635"), C("#22D3EE"), C("#10B981")),
@@ -202,8 +203,23 @@ public partial class App : Application
         r["Accent2"] = Frozen(new SolidColorBrush(t.C2));
         r["Accent3"] = Frozen(new SolidColorBrush(t.C3));
         r["AccentSoft"] = Frozen(new SolidColorBrush(Color.FromArgb(0x24, t.C1.R, t.C1.G, t.C1.B)));
-        r["AccentGradient"] = Frozen(Gradient(t, new Point(0, 0.5), new Point(1, 0.5)));
-        r["AccentGradientDiag"] = Frozen(Gradient(t, new Point(0, 0), new Point(1, 1)));
+        var line = Frozen(Gradient(t, new Point(0, 0.5), new Point(1, 0.5)));
+        var diag = Frozen(Gradient(t, new Point(0, 0), new Point(1, 1)));
+        r["AccentGradient"] = line;
+        r["AccentGradientDiag"] = diag;
+        if (t.Flat)
+        {
+            r["Glow"] = Brushes.Transparent;
+            r["GlowDiag"] = Brushes.Transparent;
+            r["GlowColor"] = Colors.Transparent;
+            r["Blob1"] = Brushes.Transparent;
+            r["Blob2"] = Brushes.Transparent;
+            r["Blob3"] = Brushes.Transparent;
+            return;
+        }
+        r["Glow"] = line;
+        r["GlowDiag"] = diag;
+        r["GlowColor"] = t.C3;
         r["Blob1"] = Frozen(Blob(t.C1, 0x70));
         r["Blob2"] = Frozen(Blob(t.C2, 0x60));
         r["Blob3"] = Frozen(Blob(t.C3, 0x68));

@@ -57,6 +57,8 @@ The result is `publish/CrypTrap.exe`.
 
 Your data is stored in `%LocalAppData%\CrypTrap`.
 
+**User counter (optional, off by default):** the header shows how many people use CrypTrap and how many are online. If you turn on "Count me in the user numbers" in Settings, CrypTrap sends a random anonymous ID (no name, account, IP log or PC data) to `cryptrap.crypticbio.lol` every 2 minutes. The server code is in [`server/stats.py`](server/stats.py).
+
 ## Contributing
 
 Pull requests and issues are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). For security problems, read [SECURITY.md](SECURITY.md) first.

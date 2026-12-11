@@ -320,6 +320,7 @@ public partial class SettingsPage : UserControl
         Process.Start(new ProcessStartInfo("explorer.exe", $"\"{dir}\"") { UseShellExecute = true });
     }
 
+    private void Repo_Click(object sender, RoutedEventArgs e) => WinShell.OpenUrl("https://github.com/D3f4ultscript/CrypTrap");
     private void Data_Click(object sender, RoutedEventArgs e) => Open(Paths.Base);
     private void RobloxLogs_Click(object sender, RoutedEventArgs e) => Open(Paths.RobloxLogs);
     private void Screenshots_Click(object sender, RoutedEventArgs e) => Open(WinShell.Screenshots);
