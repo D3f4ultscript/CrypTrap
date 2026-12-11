@@ -49,7 +49,7 @@ Settings Backup - Alle Einstellungen und FastFlags als Datei speichern
 Log Datei - Zum Fehler suchen
 Open Source Hinweis - Im Tab Settings > About mit Button zum GitHub Repo
 Nutzer Zahl - Oben neben dem Titel: wie viele CrypTrap nutzen und wie viele gerade online sind
-Zaehl mich mit - Schalter in Settings, standardmaessig aus, sendet nur eine zufaellige anonyme ID
+Zaehl mich mit - Schalter in Settings, standardmaessig an und abschaltbar, sendet nur eine zufaellige anonyme ID
 Default Design - Nur Pink, ohne Glow, ohne Farbverlauf, ohne Leuchten im Hintergrund
 
 CHANGED:

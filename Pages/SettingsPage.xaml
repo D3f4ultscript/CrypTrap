@@ -97,7 +97,7 @@
                             <StackPanel>
                                 <TextBlock Text="Count me in the user numbers" Style="{StaticResource H2}"/>
                                 <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap"
-                                           Text="Off by default. Sends a random anonymous ID every 2 minutes so CrypTrap can show how many people use it and how many are online. No name, account or PC data."/>
+                                           Text="On by default. Sends a random anonymous ID every 2 minutes so CrypTrap can show how many people use it and how many are online. No name, account or PC data. Turn it off to stop."/>
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>

@@ -112,7 +112,7 @@ public class Settings
     public bool DiscordJoinButton { get; set; }
     public bool DiscordShowLocation { get; set; }
     public bool ServerLocation { get; set; } = true;
-    public bool ShareUsage { get; set; }
+    public bool ShareUsage { get; set; } = true;
     public string UsageId { get; set; } = "";
     public bool MultiInstance { get; set; }
     public bool SaveHistory { get; set; } = true;
