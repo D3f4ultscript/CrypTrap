@@ -46,23 +46,33 @@ public static class History
         Changed?.Invoke();
     }
 
-    public static void Add(HistoryEntry e) => Mutate(list =>
+    // The stats are written first: their first write copies the history before old entries fall out of it.
+    public static void Add(HistoryEntry e)
     {
-        list.Insert(0, e);
-        if (list.Count > 500) list.RemoveRange(500, list.Count - 500);
-        return true;
-    });
+        PlayStats.Add(e);
+        Mutate(list =>
+        {
+            list.Insert(0, e);
+            if (list.Count > 500) list.RemoveRange(500, list.Count - 500);
+            return true;
+        });
+    }
 
-    public static void Update(string jobId, Action<HistoryEntry> change) => Mutate(list =>
+    public static void Update(string jobId, DateTime? joined, Action<HistoryEntry> change)
     {
-        var e = list.FirstOrDefault(x => x.JobId == jobId);
-        if (e == null) return false;
-        change(e);
-        return true;
-    });
+        PlayStats.Update(jobId, joined, change);
+        Mutate(list =>
+        {
+            var e = list.FirstOrDefault(x => x.JobId == jobId && (joined == null || x.Joined == joined));
+            if (e == null) return false;
+            change(e);
+            return true;
+        });
+    }
 
     public static void Clear()
     {
+        PlayStats.Load();
         lock (Gate) Json.Save(Paths.HistoryFile, new List<HistoryEntry>());
         Changed?.Invoke();
     }

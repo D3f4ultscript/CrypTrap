@@ -153,7 +153,10 @@ public partial class LibraryPage : UserControl
 
     private void Clear_Click(object sender, RoutedEventArgs e)
     {
-        if (Dialog.Confirm(Owner, "Clear history", "Delete your whole play history? Your stats are based on it too.", "Clear", true))
-            History.Clear();
+        var pick = Dialog.Checklist(Owner, "Clear history", "Deletes your play history list. Your Stats tab keeps its numbers unless you turn this on.",
+            new[] { "Delete my stats too" }, new[] { false }, "Clear");
+        if (pick == null) return;
+        if (pick[0]) PlayStats.Clear();
+        History.Clear();
     }
 }

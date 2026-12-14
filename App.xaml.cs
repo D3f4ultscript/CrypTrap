@@ -182,12 +182,21 @@ public partial class App : Application
 
     public static bool IsExiting => _exiting;
 
+    private static bool _keepRoblox;
+
+    // An update restarts CrypTrap only, so "close Roblox on exit" must not apply.
+    public static void ExitForUpdate()
+    {
+        _keepRoblox = true;
+        ExitApp();
+    }
+
     public static void ExitApp()
     {
         if (_exiting) return;
         _exiting = true;
         try { Launcher.CloseOpenHistory(); } catch { }
-        if (Settings.Current.KillRobloxOnExit) try { RobloxService.KillAll(); } catch { }
+        if (!_keepRoblox && Settings.Current.KillRobloxOnExit) try { RobloxService.KillAll(); } catch { }
         Tray.Dispose();
         Current.Shutdown();
     }

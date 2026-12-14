@@ -19,6 +19,7 @@ public partial class MainWindow : Window
     private bool _forceClose;
     private bool _splashDone;
     private bool _trayHintShown;
+    private bool _hasUserCount;
 
     public MainWindow()
     {
@@ -45,7 +46,8 @@ public partial class MainWindow : Window
             FitNav();
             MoveIndicator(false);
         };
-        TopBar.SizeChanged += (_, _) => FitNav();
+        // Queued, because layout cannot be updated from inside a layout event.
+        TopBar.SizeChanged += (_, _) => Dispatcher.BeginInvoke(FitNav, System.Windows.Threading.DispatcherPriority.Loaded);
         NavPanel.SizeChanged += (_, _) => MoveIndicator(false);
         PreviewKeyDown += OnKey;
         UpdateStatus();
@@ -54,12 +56,51 @@ public partial class MainWindow : Window
         UsageStats.Changed += OnUsageStats;
         Closed += (_, _) => UsageStats.Changed -= OnUsageStats;
         UsageStats.Start();
+        UpdateCheck.Found += OnUpdateFound;
+        Closed += (_, _) => UpdateCheck.Found -= OnUpdateFound;
+        ShowUpdate();
+        UpdateCheck.Start();
+    }
+
+    private void OnUpdateFound() => Dispatcher.BeginInvoke(ShowUpdate);
+
+    private void ShowUpdate()
+    {
+        if (UpdateCheck.Newer == null) return;
+        UpdateBtn.Visibility = Visibility.Visible;
+        FitNav();
+    }
+
+    private void Update_Click(object sender, RoutedEventArgs e)
+    {
+        var text = $"CrypTrap {UpdateCheck.Newer} is out, you have {UpdateCheck.Current}.";
+        try
+        {
+            if (!UpdateCheck.CanUseLoader)
+            {
+                if (Dialog.Confirm(this, "Update available", text + " Download it from the website.", "Open website"))
+                    WinShell.OpenUrl(UpdateCheck.Website);
+                return;
+            }
+            if (Launcher.IsLaunching)
+            {
+                Dialog.Info(this, "Roblox is still starting", "Try the update again once Roblox is open.");
+                return;
+            }
+            var playing = Launcher.ActiveSessions > 0 ? " Roblox keeps running, but the playtime of this session stops counting now." : "";
+            if (!Dialog.Confirm(this, "Update available", text + " CrypTrap closes and the loader installs it." + playing, "Update now")) return;
+            UpdateCheck.StartLoader();
+            App.ExitForUpdate();
+        }
+        catch (Exception ex) { Dialog.Info(this, "Couldn't start the update", ex.Message); }
     }
 
     private void OnUsageStats(int online, int total) => Dispatcher.BeginInvoke(() =>
     {
         UserCountText.Text = $"{online:N0} online  ·  {total:N0} users";
+        _hasUserCount = true;
         UserCount.Visibility = Visibility.Visible;
+        FitNav();
     });
 
     private void OnAccountsChanged() => Dispatcher.BeginInvoke(UpdateAccountChip);
@@ -90,13 +131,28 @@ public partial class MainWindow : Window
     private List<RadioButton> NavButtons => NavPanel.Children.OfType<RadioButton>().ToList();
 
     // Shows only icons for the tabs that are not selected when the bar would run into the side panels.
+    // If that is not enough, the update button loses its label and then the user counter makes room.
     private void FitNav()
     {
         if (!IsLoaded) return;
-        var room = TopBar.ActualWidth - LeftBar.ActualWidth - RightBar.ActualWidth - 28;
+        var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        // Without UpdateLayout a changed tab label or button text is not yet part of the measured widths.
+        bool Fits()
+        {
+            TopBar.UpdateLayout();
+            NavHost.Measure(any);
+            return NavHost.DesiredSize.Width - 28 <= TopBar.ActualWidth - LeftBar.ActualWidth - RightBar.ActualWidth - 28;
+        }
+
+        UpdateText.Visibility = Visibility.Visible;
+        if (_hasUserCount) UserCount.Visibility = Visibility.Visible;
         SetCompact(false);
-        NavHost.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        if (NavHost.DesiredSize.Width - 28 > room) SetCompact(true);
+        if (Fits()) return;
+        SetCompact(true);
+        if (Fits()) return;
+        UpdateText.Visibility = Visibility.Collapsed;
+        if (Fits()) return;
+        UserCount.Visibility = Visibility.Collapsed;
     }
 
     private void SetCompact(bool compact)

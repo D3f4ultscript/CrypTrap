@@ -12,6 +12,7 @@ public static class Paths
     public static readonly string Mods = Path.Combine(Base, "Mods");
     public static readonly string SettingsFile = Path.Combine(Base, "settings.json");
     public static readonly string HistoryFile = Path.Combine(Base, "history.json");
+    public static readonly string StatsFile = Path.Combine(Base, "stats.json");
     public static readonly string FavoritesFile = Path.Combine(Base, "favorites.json");
     public static readonly string KnownVersionsFile = Path.Combine(Base, "known-versions.json");
     public static readonly string LogFile = Path.Combine(Base, "cryptrap.log");

@@ -60,6 +60,8 @@ public static class Launcher
 
     private static readonly SemaphoreSlim LaunchGate = new(1, 1);
 
+    public static bool IsLaunching => LaunchGate.CurrentCount == 0;
+
     public static async Task<Session> LaunchAsync(string? uri, IProgress<(string Text, double Percent)> progress, Account? account = null)
     {
         if (!await LaunchGate.WaitAsync(0))
@@ -120,7 +122,7 @@ public static class Launcher
         foreach (var s in Sessions)
         {
             var job = s.JobId;
-            if (job != null) History.Update(job, e => e.Left ??= DateTime.Now);
+            if (job != null) History.Update(job, s.Joined, e => e.Left ??= DateTime.Now);
         }
     }
 
@@ -533,7 +535,7 @@ public class ActivityWatcher
                 var text = loc.ToString();
                 _session.Location = text;
                 Launcher.RaiseChanged();
-                History.Update(job, e => e.Location = text);
+                History.Update(job, joined, e => e.Location = text);
                 Log.Write("Server location: " + text);
                 if (_rpc != null && activity != null && s.DiscordShowLocation)
                 {
@@ -550,13 +552,14 @@ public class ActivityWatcher
     {
         if (_session.JobId == null) return;
         var job = _session.JobId;
+        var joined = _session.Joined;
         _session.JobId = null;
         _session.Game = null;
         _session.Joined = null;
         _session.Location = "";
         _pendingJob = null;
         Launcher.RaiseChanged();
-        History.Update(job, e => e.Left = DateTime.Now);
+        History.Update(job, joined, e => e.Left = DateTime.Now);
         if (_rpc != null) await _rpc.SetActivityAsync(null);
     }
 

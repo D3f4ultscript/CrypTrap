@@ -109,6 +109,13 @@
                 </Border>
 
                 <StackPanel x:Name="RightBar" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="UpdateBtn" Style="{StaticResource Neon}" Padding="12,7" Margin="0,0,10,0" FontSize="11.5" Visibility="Collapsed"
+                            WindowChrome.IsHitTestVisibleInChrome="True" Click="Update_Click" ToolTip="A new CrypTrap version is out">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE896;" Style="{StaticResource Ico}" FontSize="12"/>
+                            <TextBlock x:Name="UpdateText" Text="Update" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Button>
                     <Button x:Name="AccountChip" Style="{StaticResource GlassBtn}" Padding="12,7" Margin="0,0,10,0" WindowChrome.IsHitTestVisibleInChrome="True"
                             Click="AccountChip_Click" ToolTip="Which account Roblox starts with">
                         <StackPanel Orientation="Horizontal">

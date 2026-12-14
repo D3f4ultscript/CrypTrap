@@ -7,6 +7,7 @@ public class GameDetails
 {
     public long PlaceId { get; set; }
     public long UniverseId { get; set; }
+    public long RootPlaceId { get; set; }
     public string Name { get; set; } = "";
     public string Creator { get; set; } = "";
     public string IconUrl { get; set; } = "";
@@ -103,6 +104,7 @@ public static class GameInfo
                 var game = g.RootElement.GetProperty("data")[0];
                 d.Name = game.GetProperty("name").GetString() ?? d.Name;
                 d.Creator = game.GetProperty("creator").GetProperty("name").GetString() ?? "";
+                if (game.TryGetProperty("rootPlaceId", out var root) && root.ValueKind == JsonValueKind.Number) d.RootPlaceId = root.GetInt64();
                 if (game.TryGetProperty("playing", out var p) && p.ValueKind == JsonValueKind.Number) d.Playing = p.GetInt64();
                 if (game.TryGetProperty("visits", out var v) && v.ValueKind == JsonValueKind.Number) d.Visits = v.GetInt64();
                 if (game.TryGetProperty("maxPlayers", out var mp) && mp.ValueKind == JsonValueKind.Number) d.MaxPlayers = mp.GetInt32();
