@@ -22,7 +22,7 @@ A fast, free Roblox launcher for Windows. One single EXE, no installer. An alter
 
 ## Download
 
-Get the latest `CrypTrap.exe` from the [Releases page](https://github.com/D3f4ultscript/CrypTrap/releases). No installation needed, just run it.
+Get CrypTrap from [crypticbio.lol](https://crypticbio.lol/#cryptrap). The download is a small loader: it installs the newest version and keeps it up to date.
 
 Requirements: Windows 10/11 (64-bit). The browser login needs the Microsoft Edge WebView2 runtime (included in Windows 11).
 
