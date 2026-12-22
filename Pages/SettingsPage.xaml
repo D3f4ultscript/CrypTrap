@@ -1,8 +1,8 @@
-﻿<UserControl x:Class="CrypTrap.Pages.SettingsPage"
+<UserControl x:Class="CrypTrap.Pages.SettingsPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="clr-namespace:CrypTrap.Controls">
-    <Grid Margin="40,6,40,26">
+    <Grid Margin="32,4,32,24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -17,36 +17,41 @@
                     <RadioButton x:Name="TabAbout" Style="{StaticResource Segment}" GroupName="set" Content="About" Checked="Tab_Changed"/>
                 </StackPanel>
             </Border>
-            <StackPanel>
-                <TextBlock Text="Settings" Style="{StaticResource H1}"/>
-                <TextBlock Text="Make CrypTrap yours." Style="{StaticResource Sub}" Margin="0,4,0,0"/>
-            </StackPanel>
+            <TextBlock Text="Settings" Style="{StaticResource H1}"/>
         </DockPanel>
 
         <!-- General -->
         <ScrollViewer x:Name="GeneralView" Grid.Row="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="0,0,6,0" c:Anim.Stagger="True">
-                <TextBlock Text="THEME" Style="{StaticResource Caps}" Margin="4,0,0,10"/>
-                <ContentControl Style="{StaticResource Glass}" Padding="22,18">
+            <Grid Margin="0,0,14,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="980"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                <TextBlock Text="Theme" Style="{StaticResource Section}" Margin="0,4,0,10"/>
+                <ContentControl Style="{StaticResource PanelHost}" Padding="0">
                     <StackPanel>
-                        <ItemsControl x:Name="ThemeList">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                        </ItemsControl>
-                        <DockPanel Margin="0,16,0,0">
-                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ReduceMotion}" Click="Motion_Click"/>
-                            <StackPanel>
-                                <TextBlock Text="Reduce motion" Style="{StaticResource H2}"/>
-                                <TextBlock Text="Turns off background and page animations." Style="{StaticResource Sub}"/>
-                            </StackPanel>
-                        </DockPanel>
+                        <StackPanel Margin="18,16,6,0">
+                            <TextBlock Text="Dark" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                            <WrapPanel x:Name="DarkThemes"/>
+                            <TextBlock Text="Light" Style="{StaticResource H2}" Margin="0,2,0,8"/>
+                            <WrapPanel x:Name="LightThemes"/>
+                        </StackPanel>
+                        <ContentControl Style="{StaticResource Row}">
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ReduceMotion}" Click="Motion_Click"/>
+                                <StackPanel>
+                                    <TextBlock Text="Reduce motion" Style="{StaticResource H2}"/>
+                                    <TextBlock Text="Turns off page and chart animations." Style="{StaticResource Sub}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </ContentControl>
                     </StackPanel>
                 </ContentControl>
 
-                <TextBlock Text="BEHAVIOR" Style="{StaticResource Caps}"/>
-                <UniformGrid Columns="2" Margin="-5,0">
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                <TextBlock Text="Behavior" Style="{StaticResource Section}"/>
+<ContentControl Style="{StaticResource PanelHost}" Padding="0">
+<StackPanel>
+                    <ContentControl Style="{StaticResource RowFirst}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding MinimizeOnLaunch}"/>
                             <StackPanel>
@@ -55,7 +60,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding CloseToTray}"/>
                             <StackPanel>
@@ -64,7 +69,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ShowToasts}"/>
                             <StackPanel>
@@ -73,7 +78,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding SaveHistory}"/>
                             <StackPanel>
@@ -82,7 +87,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ServerLocation}"/>
                             <StackPanel>
@@ -91,7 +96,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ShareUsage}"/>
                             <StackPanel>
@@ -101,7 +106,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding MultiInstance}"/>
                             <StackPanel>
@@ -110,7 +115,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding AskAccount}"/>
                             <StackPanel>
@@ -119,7 +124,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <ComboBox x:Name="JoinBox" DockPanel.Dock="Right" Width="210" VerticalAlignment="Center" SelectionChanged="Join_Changed">
                                 <ComboBoxItem Content="Roblox decides" Tag="default"/>
@@ -134,7 +139,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox x:Name="AutoStart" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="AutoStart_Click"/>
                             <StackPanel>
@@ -143,7 +148,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding KillRobloxOnExit}"/>
                             <StackPanel>
@@ -152,8 +157,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                </UniformGrid>
-                <ContentControl Style="{StaticResource GlassRow}">
+                <ContentControl Style="{StaticResource Row}">
                     <DockPanel>
                         <ComboBox x:Name="BreakBox" DockPanel.Dock="Right" Width="170" VerticalAlignment="Center" SelectionChanged="Break_Changed">
                             <ComboBoxItem Content="Off" Tag="0"/>
@@ -168,10 +172,13 @@
                         </StackPanel>
                     </DockPanel>
                 </ContentControl>
+</StackPanel>
+</ContentControl>
 
-                <TextBlock Text="DISCORD" Style="{StaticResource Caps}"/>
-                <UniformGrid Columns="2" Margin="-5,0">
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                <TextBlock Text="Discord" Style="{StaticResource Section}"/>
+<ContentControl Style="{StaticResource PanelHost}" Padding="0">
+<StackPanel>
+                    <ContentControl Style="{StaticResource RowFirst}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordRpc}"/>
                             <StackPanel>
@@ -180,7 +187,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowRoblox}"/>
                             <StackPanel>
@@ -189,7 +196,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowGame}"/>
                             <StackPanel>
@@ -198,7 +205,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowButtons}"/>
                             <StackPanel>
@@ -207,7 +214,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordJoinButton}"/>
                             <StackPanel>
@@ -216,7 +223,7 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                    <ContentControl Style="{StaticResource GlassRow}" Margin="5,0,5,10">
+                    <ContentControl Style="{StaticResource Row}">
                         <DockPanel>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding DiscordShowLocation}"/>
                             <StackPanel>
@@ -225,14 +232,15 @@
                             </StackPanel>
                         </DockPanel>
                     </ContentControl>
-                </UniformGrid>
+</StackPanel>
+</ContentControl>
 
-                <TextBlock Text="DEFAULT LAUNCHER" Style="{StaticResource Caps}"/>
-                <ContentControl Style="{StaticResource Glass}" Padding="22,20">
+                <TextBlock Text="Default launcher" Style="{StaticResource Section}"/>
+                <ContentControl Style="{StaticResource PanelHost}" Padding="22,20">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Style="{StaticResource Neon}" Content="Make default" Click="Register_Click" Margin="0,0,8,0"/>
-                            <Button Style="{StaticResource GlassBtn}" Content="Restore Roblox" Click="Unregister_Click"/>
+                            <Button Style="{StaticResource BtnPrimary}" Content="Make default" Click="Register_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnSecondary}" Content="Restore Roblox" Click="Unregister_Click"/>
                         </StackPanel>
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
@@ -245,13 +253,13 @@
                     </DockPanel>
                 </ContentControl>
 
-                <TextBlock Text="BACKUP" Style="{StaticResource Caps}"/>
-                <ContentControl Style="{StaticResource Glass}" Padding="22,20">
+                <TextBlock Text="Backup" Style="{StaticResource Section}"/>
+                <ContentControl Style="{StaticResource PanelHost}" Padding="22,20">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Style="{StaticResource GlassBtn}" Content="Export" Click="Export_Click" Margin="0,0,8,0"/>
-                            <Button Style="{StaticResource GlassBtn}" Content="Import" Click="Import_Click" Margin="0,0,8,0"/>
-                            <Button Style="{StaticResource Danger}" Content="Reset all" Click="Reset_Click"/>
+                            <Button Style="{StaticResource BtnSecondary}" Content="Export" Click="Export_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnSecondary}" Content="Import" Click="Import_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnDanger}" Content="Reset all" Click="Reset_Click"/>
                         </StackPanel>
                         <StackPanel>
                             <TextBlock Text="Settings backup" Style="{StaticResource H2}"/>
@@ -260,35 +268,38 @@
                     </DockPanel>
                 </ContentControl>
             </StackPanel>
+            </Grid>
         </ScrollViewer>
 
         <!-- Storage -->
         <ScrollViewer x:Name="StorageView" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
-            <StackPanel Margin="0,0,6,0">
-                <ContentControl Style="{StaticResource Glass}" Padding="30,26">
+            <Grid Margin="0,0,14,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="980"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                <ContentControl Style="{StaticResource PanelHost}" Padding="30,26">
                     <DockPanel>
-                        <Button x:Name="CleanAllBtn" DockPanel.Dock="Right" Style="{StaticResource Neon}" Click="CleanAll_Click" VerticalAlignment="Center" Padding="24,13">
+                        <Button x:Name="CleanAllBtn" DockPanel.Dock="Right" Style="{StaticResource BtnPrimary}" Click="CleanAll_Click" VerticalAlignment="Center" Padding="24,13">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE74D;" Style="{StaticResource Ico}" FontSize="14" Foreground="White"/>
+                                <TextBlock Text="&#xE74D;" Style="{StaticResource Ico}" FontSize="14"/>
                                 <TextBlock Text="Clean everything" Margin="10,0,0,0" FontSize="14"/>
                             </StackPanel>
                         </Button>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="CAN BE FREED" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentGradient}"/>
-                            <TextBlock x:Name="CleanTotal" Text="..." FontSize="40" FontWeight="Bold"/>
+                            <TextBlock Text="Can be freed" Style="{StaticResource Sub}"/>
+                            <TextBlock x:Name="CleanTotal" Text="..." Style="{StaticResource Figure}" FontSize="36"/>
                             <TextBlock Text="Your settings, mods and the version in use always stay." Style="{StaticResource Sub}"/>
                         </StackPanel>
                     </DockPanel>
                 </ContentControl>
-                <ItemsControl x:Name="CleanList" Margin="0,14,0,0" c:Anim.StaggerItems="True">
+                <ItemsControl x:Name="CleanList" Margin="0,14,0,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <ContentControl Style="{StaticResource GlassRow}">
+                            <ContentControl Style="{StaticResource ListRow}">
                                 <DockPanel>
-                                    <Border DockPanel.Dock="Left" Width="44" Height="44" CornerRadius="13" Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource Accent1}" BorderThickness="1" Margin="0,0,16,0">
-                                        <TextBlock Text="{Binding Icon}" Style="{StaticResource Ico}" FontSize="17" Foreground="{DynamicResource Accent1}" HorizontalAlignment="Center"/>
-                                    </Border>
-                                    <Button DockPanel.Dock="Right" Style="{StaticResource GlassBtn}" Content="Clean" Click="CleanOne_Click" Tag="{Binding}" VerticalAlignment="Center"/>
+                                    <TextBlock DockPanel.Dock="Left" Text="{Binding Icon}" Style="{StaticResource Ico}" FontSize="17" Foreground="{DynamicResource Muted}" Margin="8,0,20,0"/>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource BtnSecondary}" Content="Clean" Click="CleanOne_Click" Tag="{Binding}" VerticalAlignment="Center"/>
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding SizeText}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Margin="0,0,18,0"/>
                                     <StackPanel VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Title}" Style="{StaticResource H2}"/>
@@ -300,18 +311,19 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </StackPanel>
+            </Grid>
         </ScrollViewer>
 
         <!-- Logs -->
         <DockPanel x:Name="LogsView" Grid.Row="1" Visibility="Collapsed">
             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
-                <Button Style="{StaticResource GlassBtn}" Click="CopyLog_Click" Margin="0,0,8,0">
+                <Button Style="{StaticResource BtnSecondary}" Click="CopyLog_Click" Margin="0,0,8,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE8C8;" Style="{StaticResource Ico}" FontSize="12"/>
                         <TextBlock Text="Copy" Margin="7,0,0,0"/>
                     </StackPanel>
                 </Button>
-                <Button Style="{StaticResource GlassBtn}" Click="OpenLog_Click">
+                <Button Style="{StaticResource BtnSecondary}" Click="OpenLog_Click">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE8A7;" Style="{StaticResource Ico}" FontSize="12"/>
                         <TextBlock Text="Open log file" Margin="7,0,0,0"/>
@@ -319,41 +331,38 @@
                 </Button>
             </StackPanel>
             <TextBox x:Name="LogBox" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
-                     FontFamily="Cascadia Mono, Consolas" FontSize="12" Padding="16,14" Background="{DynamicResource GlassFill}" VerticalContentAlignment="Top"/>
+                     FontFamily="{StaticResource CodeFont}" FontSize="12" Padding="16,14" Background="{DynamicResource Panel}" VerticalContentAlignment="Top"/>
         </DockPanel>
 
         <!-- About -->
-        <StackPanel x:Name="AboutView" Grid.Row="1" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <Grid Width="170" Height="170" HorizontalAlignment="Center">
-                <Ellipse Fill="{DynamicResource GlowDiag}" Margin="30" Opacity="0.7">
-                    <Ellipse.Effect><BlurEffect Radius="50"/></Ellipse.Effect>
-                </Ellipse>
-                <Image Source="/Assets/icon.png" Width="110" Height="110" RenderOptions.BitmapScalingMode="HighQuality"/>
-            </Grid>
-            <TextBlock HorizontalAlignment="Center" FontSize="36" FontWeight="Bold">
-                <Run Text="Cryp"/><Run Text="Trap" Foreground="{DynamicResource AccentGradient}"/>
-            </TextBlock>
-            <TextBlock x:Name="AboutVersion" HorizontalAlignment="Center" Style="{StaticResource Sub}" FontSize="13" Margin="0,4,0,0"/>
-            <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Text="A fast, free Roblox launcher." Margin="0,14,0,0"/>
-            <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Foreground="{DynamicResource Faint}" Text="Not affiliated with Roblox Corporation." Margin="0,4,0,0"/>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
-                <Button Style="{StaticResource GlassBtn}" Content="Open data folder" Click="Data_Click" Margin="0,0,8,0"/>
-                <Button Style="{StaticResource GlassBtn}" Content="Roblox logs folder" Click="RobloxLogs_Click" Margin="0,0,8,0"/>
-                <Button Style="{StaticResource GlassBtn}" Content="Roblox screenshots" Click="Screenshots_Click"/>
+        <StackPanel x:Name="AboutView" Grid.Row="1" Visibility="Collapsed" MaxWidth="640" HorizontalAlignment="Left" Margin="0,8,0,0">
+            <Rectangle Width="72" Height="72" Fill="{DynamicResource Text}" HorizontalAlignment="Left">
+                <Rectangle.OpacityMask>
+                    <ImageBrush ImageSource="/Assets/icon.png" Viewbox="0.12,0.12,0.7,0.76" Stretch="Uniform"/>
+                </Rectangle.OpacityMask>
+            </Rectangle>
+            <TextBlock Text="CrypTrap" Style="{StaticResource H1}" FontSize="36" Margin="0,16,0,0"/>
+            <TextBlock x:Name="AboutVersion" Style="{StaticResource Sub}" FontSize="13" Margin="0,4,0,0"/>
+            <TextBlock Style="{StaticResource Sub}" Text="A fast, free Roblox launcher." Margin="0,14,0,0"/>
+            <TextBlock Style="{StaticResource Sub}" Text="Not affiliated with Roblox Corporation." Margin="0,4,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+                <Button Style="{StaticResource BtnSecondary}" Content="Open data folder" Click="Data_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource BtnSecondary}" Content="Roblox logs folder" Click="RobloxLogs_Click" Margin="0,0,8,0"/>
+                <Button Style="{StaticResource BtnSecondary}" Content="Roblox screenshots" Click="Screenshots_Click"/>
             </StackPanel>
-            <Border Style="{StaticResource GlassStatic}" Padding="18,14" Margin="0,22,0,0" MaxWidth="460" HorizontalAlignment="Center">
+            <Border Style="{StaticResource PanelBox}" Padding="18,14" Margin="0,22,0,0">
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE943;" Style="{StaticResource Ico}" FontSize="14"/>
                         <TextBlock Text="Open source" FontWeight="SemiBold" Margin="8,0,0,0"/>
                     </StackPanel>
-                    <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,12"
+                    <TextBlock Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,12"
                                Text="CrypTrap is free and open source. Read the code, report bugs, suggest features or contribute on GitHub."/>
-                    <Button Style="{StaticResource GlassBtn}" Content="Open GitHub repository" Click="Repo_Click" HorizontalAlignment="Center"/>
+                    <Button Style="{StaticResource BtnSecondary}" Content="Open GitHub repository" Click="Repo_Click" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
-            <TextBlock HorizontalAlignment="Center" Style="{StaticResource Sub}" Foreground="{DynamicResource Faint}" Margin="0,22,0,0"
-                       Text="Shortcuts:  Ctrl+1 to Ctrl+8 switch tabs  ·  Ctrl+Enter launches Roblox"/>
+            <TextBlock Style="{StaticResource Sub}" Margin="0,22,0,0"
+                       Text="Shortcuts: Ctrl+1 to Ctrl+9 switch tabs, Ctrl+Enter launches Roblox"/>
         </StackPanel>
     </Grid>
 </UserControl>

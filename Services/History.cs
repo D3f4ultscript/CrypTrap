@@ -12,9 +12,9 @@ public class HistoryEntry
     public DateTime? Left { get; set; }
 
     public TimeSpan Played => (Left ?? Joined) - Joined;
-    public string When => Joined.ToString("MMM d  ·  HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+    public string When => Joined.ToString("MMM d, HH:mm", System.Globalization.CultureInfo.InvariantCulture);
     public string Duration => Left == null ? "" : Format.Duration(Played);
-    public string Sub => string.Join("  ·  ", new[] { Creator, When, Duration, Location }.Where(x => !string.IsNullOrWhiteSpace(x)));
+    public string Sub => string.Join(", ", new[] { Creator, When, Duration, Location }.Where(x => !string.IsNullOrWhiteSpace(x)));
     public bool IsFavorite => Favorites.Contains(PlaceId);
 }
 

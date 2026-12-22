@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace CrypTrap.Services;
@@ -60,7 +60,7 @@ public class GameTile
             var parts = new List<string>();
             if (Playing > 0) parts.Add(Format.Count(Playing) + " playing");
             if (UpVotes + DownVotes > 0) parts.Add($"{UpVotes * 100 / (UpVotes + DownVotes)}% liked");
-            return parts.Count == 0 ? "Roblox game" : string.Join("  ·  ", parts);
+            return parts.Count == 0 ? "Roblox game" : string.Join(", ", parts);
         }
     }
 }

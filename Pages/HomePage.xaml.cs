@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -49,17 +49,17 @@ public class SessionView : INotifyPropertyChanged
         if (inGame)
         {
             if (!string.IsNullOrEmpty(game!.Creator)) parts.Add("by " + game.Creator);
-            if (!string.IsNullOrEmpty(location)) parts.Add("📍 " + location);
+            if (!string.IsNullOrEmpty(location)) parts.Add(location);
             parts.Add("Server " + job![..Math.Min(8, job.Length)]);
         }
         else parts.Add("In the menu. Join a game and it shows up here.");
         var since = (inGame ? s.Joined : null) ?? s.Started;
 
         Set(ref _title, inGame ? game!.Name : "Roblox is open", nameof(Title));
-        Set(ref _sub, string.Join("   ·   ", parts), nameof(Sub));
+        Set(ref _sub, string.Join(", ", parts), nameof(Sub));
         Set(ref _icon, game?.IconUrl ?? "", nameof(IconUrl));
         Set(ref _clock, Format.Clock(DateTime.Now - since), nameof(Clock));
-        Set(ref _badge, inGame ? "NOW PLAYING" : "ROBLOX OPEN", nameof(Badge));
+        Set(ref _badge, inGame ? "Playing for" : "Open for", nameof(Badge));
         Set(ref _inGame, inGame, nameof(InGame));
         Set(ref _canRejoin, inGame, nameof(CanRejoin));
     }
@@ -78,14 +78,6 @@ public partial class HomePage : UserControl
         NowList.ItemsSource = _sessions;
         JoinBox.SelectedItem = JoinBox.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == Settings.Current.JoinMode) ?? JoinBox.Items[0];
         PlayBtn.IsEnabled = !_busy;
-        Greeting.Text = DateTime.Now.Hour switch
-        {
-            < 5 => "LATE NIGHT GAMING",
-            < 12 => "GOOD MORNING",
-            < 18 => "GOOD AFTERNOON",
-            _ => "GOOD EVENING",
-        };
-
         _tick.Tick += (_, _) =>
         {
             foreach (var v in _sessions) v.Refresh();
@@ -145,7 +137,7 @@ public partial class HomePage : UserControl
             _sessions.Add(view);
             Dispatcher.BeginInvoke(() =>
             {
-                if (NowList.ItemContainerGenerator.ContainerFromItem(view) is UIElement c) Anim.FadeUp(c, 0, 20);
+                if (NowList.ItemContainerGenerator.ContainerFromItem(view) is UIElement c) Anim.FadeIn(c);
             }, DispatcherPriority.Loaded);
         }
         foreach (var v in _sessions) v.Refresh();
@@ -154,9 +146,9 @@ public partial class HomePage : UserControl
     private void RefreshChips()
     {
         var s = Settings.Current;
-        ChipFlags.Text = $"{FastFlags.BuildAll(s).Count} FastFlags";
-        ChipMods.Text = s.ModsEnabled ? $"{Mods.CountModFiles()} mod files" : "Mods off";
-        ChipFps.Text = s.FpsUnlock ? (s.FpsCap >= 1000 ? "Unlimited FPS" : $"{s.FpsCap} FPS cap") : "Default FPS";
+        ChipFlags.Text = $"{FastFlags.BuildAll(s).Count} active";
+        ChipMods.Text = s.ModsEnabled ? $"{Mods.CountModFiles()} files" : "Off";
+        ChipFps.Text = s.FpsUnlock ? (s.FpsCap >= 1000 ? "Unlimited" : $"{s.FpsCap} FPS") : "Roblox default";
     }
 
     private async Task RefreshVersionAsync()
@@ -198,11 +190,10 @@ public partial class HomePage : UserControl
     private IProgress<(string Text, double Percent)> MakeProgress() => new Progress<(string Text, double Percent)>(p =>
     {
         ProgressText.Text = p.Text;
-        Progress.Value = p.Percent;
         if (p.Percent > 0 && p.Percent < 100)
         {
-            Ring.IsIndeterminate = false;
-            Ring.AnimateTo(p.Percent);
+            Bar.IsIndeterminate = false;
+            Bar.AnimateTo(p.Percent);
         }
     });
 
@@ -212,15 +203,14 @@ public partial class HomePage : UserControl
         _busy = true;
         PlayBtn.IsEnabled = false;
         ProgressArea.Visibility = Visibility.Visible;
-        Ring.Visibility = Visibility.Visible;
-        Ring.IsIndeterminate = true;
-        Anim.FadeUp(ProgressArea, 0, 8);
+        Bar.IsIndeterminate = true;
+        Anim.FadeIn(ProgressArea);
         HeroTitle.Text = title;
         try
         {
             await work(MakeProgress());
-            Ring.IsIndeterminate = false;
-            Ring.AnimateTo(100);
+            Bar.IsIndeterminate = false;
+            Bar.AnimateTo(100);
             HeroTitle.Text = "Have fun!";
             ProgressText.Text = "Roblox is starting.";
             await Task.Delay(1400);
@@ -237,9 +227,8 @@ public partial class HomePage : UserControl
             _busy = false;
             PlayBtn.IsEnabled = true;
             ProgressArea.Visibility = Visibility.Collapsed;
-            Ring.Visibility = Visibility.Collapsed;
-            Ring.IsIndeterminate = false;
-            Ring.Reset();
+            Bar.IsIndeterminate = false;
+            Bar.Reset();
             HeroTitle.Text = "Ready to play";
             RefreshChips();
             await RefreshVersionAsync();
@@ -250,7 +239,7 @@ public partial class HomePage : UserControl
 
     private void Play_Click(object sender, RoutedEventArgs e) => Launch(null);
 
-    // Card click opens the game in the server browser, the round play icon on the card starts it right away.
+    // Card click opens the game in the server browser, the play square on the card starts it right away.
     private void Game_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: long id }) App.Shell?.OpenServers(id);

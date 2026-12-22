@@ -1,12 +1,9 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
-using System.Windows.Shapes;
 using CrypTrap.Controls;
 using CrypTrap.Pages;
 using CrypTrap.Services;
@@ -17,20 +14,14 @@ public partial class MainWindow : Window
 {
     private HomePage? _home;
     private bool _forceClose;
-    private bool _splashDone;
     private bool _trayHintShown;
-    private bool _hasUserCount;
 
     public MainWindow()
     {
         InitializeComponent();
         var v = Assembly.GetExecutingAssembly().GetName().Version;
-        AppVersion.Text = $"v{v?.Major}.{v?.Minor}.{v?.Build}";
-        foreach (var rb in NavButtons)
-        {
-            _navNames[rb] = rb.Content as string ?? "";
-            rb.ToolTip = $"{_navNames[rb]}  (Ctrl+{NavButtons.IndexOf(rb) + 1})";
-        }
+        AppVersion.Text = $"Version {v?.Major}.{v?.Minor}.{v?.Build}";
+        foreach (var rb in NavButtons) rb.ToolTip = $"Ctrl+{NavButtons.IndexOf(rb) + 1}";
         SourceInitialized += (_, _) => RoundCorners();
         Launcher.SessionsChanged += OnSessions;
         Accounts.Changed += OnAccountsChanged;
@@ -39,16 +30,6 @@ public partial class MainWindow : Window
             Launcher.SessionsChanged -= OnSessions;
             Accounts.Changed -= OnAccountsChanged;
         };
-        Loaded += (_, _) =>
-        {
-            StartBackground();
-            if (!_splashDone) PlaySplash();
-            FitNav();
-            MoveIndicator(false);
-        };
-        // Queued, because layout cannot be updated from inside a layout event.
-        TopBar.SizeChanged += (_, _) => Dispatcher.BeginInvoke(FitNav, System.Windows.Threading.DispatcherPriority.Loaded);
-        NavPanel.SizeChanged += (_, _) => MoveIndicator(false);
         PreviewKeyDown += OnKey;
         UpdateStatus();
         UpdateAccountChip();
@@ -68,7 +49,6 @@ public partial class MainWindow : Window
     {
         if (UpdateCheck.Newer == null) return;
         UpdateBtn.Visibility = Visibility.Visible;
-        FitNav();
     }
 
     private void Update_Click(object sender, RoutedEventArgs e)
@@ -97,19 +77,13 @@ public partial class MainWindow : Window
 
     private void OnUsageStats(int online, int total) => Dispatcher.BeginInvoke(() =>
     {
-        UserCountText.Text = $"{online:N0} online  ·  {total:N0} users";
-        _hasUserCount = true;
-        UserCount.Visibility = Visibility.Visible;
-        FitNav();
+        UserCountText.Text = $"{online:N0} of {total:N0} users online";
+        UserCountText.Visibility = Visibility.Visible;
     });
 
     private void OnAccountsChanged() => Dispatcher.BeginInvoke(UpdateAccountChip);
 
-    private void UpdateAccountChip()
-    {
-        AccountChipText.Text = Accounts.ActiveLabel();
-        FitNav();
-    }
+    private void UpdateAccountChip() => AccountChipText.Text = Accounts.ActiveLabel();
 
     private void AccountChip_Click(object sender, RoutedEventArgs e)
     {
@@ -127,39 +101,7 @@ public partial class MainWindow : Window
         else Accounts.SetActive(0, "");
     }
 
-    private readonly Dictionary<RadioButton, string> _navNames = new();
     private List<RadioButton> NavButtons => NavPanel.Children.OfType<RadioButton>().ToList();
-
-    // Shows only icons for the tabs that are not selected when the bar would run into the side panels.
-    // If that is not enough, the update button loses its label and then the user counter makes room.
-    private void FitNav()
-    {
-        if (!IsLoaded) return;
-        var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
-        // Without UpdateLayout a changed tab label or button text is not yet part of the measured widths.
-        bool Fits()
-        {
-            TopBar.UpdateLayout();
-            NavHost.Measure(any);
-            return NavHost.DesiredSize.Width - 28 <= TopBar.ActualWidth - LeftBar.ActualWidth - RightBar.ActualWidth - 28;
-        }
-
-        UpdateText.Visibility = Visibility.Visible;
-        if (_hasUserCount) UserCount.Visibility = Visibility.Visible;
-        SetCompact(false);
-        if (Fits()) return;
-        SetCompact(true);
-        if (Fits()) return;
-        UpdateText.Visibility = Visibility.Collapsed;
-        if (Fits()) return;
-        UserCount.Visibility = Visibility.Collapsed;
-    }
-
-    private void SetCompact(bool compact)
-    {
-        foreach (var rb in NavButtons)
-            rb.Content = compact && rb.IsChecked != true ? null : _navNames[rb];
-    }
 
     private void OnKey(object sender, System.Windows.Input.KeyEventArgs e)
     {
@@ -191,52 +133,11 @@ public partial class MainWindow : Window
         try
         {
             var hwnd = new WindowInteropHelper(this).Handle;
-            int round = 2, dark = 1;
-            DwmSetWindowAttribute(hwnd, 33, ref round, sizeof(int));
+            int smallRound = 3, dark = 1;
+            DwmSetWindowAttribute(hwnd, 33, ref smallRound, sizeof(int));
             DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int));
         }
         catch { }
-    }
-
-    private void StartBackground()
-    {
-        if (!Anim.On) return;
-        void Drift(Ellipse e, double dx, double dy, double seconds)
-        {
-            var t = (TranslateTransform)e.RenderTransform;
-            var ease = new SineEase { EasingMode = EasingMode.EaseInOut };
-            t.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(-dx, dx, TimeSpan.FromSeconds(seconds)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = ease });
-            t.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-dy, dy, TimeSpan.FromSeconds(seconds * 1.3)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = ease });
-        }
-        Drift(Blob1, 160, 90, 13);
-        Drift(Blob2, 140, 120, 17);
-        Drift(Blob3, 200, 110, 21);
-    }
-
-    private void PlaySplash()
-    {
-        _splashDone = true;
-        if (!Anim.On) return;
-        Splash.Visibility = Visibility.Visible;
-        var back = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.5 };
-        var cubic = new CubicEase { EasingMode = EasingMode.EaseOut };
-        SplashLogo.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(350)));
-        SplashScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.4, 1, TimeSpan.FromMilliseconds(650)) { EasingFunction = back });
-        SplashScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.4, 1, TimeSpan.FromMilliseconds(650)) { EasingFunction = back });
-        SplashGlow.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 0.8, TimeSpan.FromMilliseconds(700)) { BeginTime = TimeSpan.FromMilliseconds(150) });
-        SplashRing.BeginAnimation(OpacityProperty, new DoubleAnimation(0.9, 0, TimeSpan.FromMilliseconds(900)) { BeginTime = TimeSpan.FromMilliseconds(300) });
-        SplashRingScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.7, 1.6, TimeSpan.FromMilliseconds(900)) { BeginTime = TimeSpan.FromMilliseconds(300), EasingFunction = cubic });
-        SplashRingScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.7, 1.6, TimeSpan.FromMilliseconds(900)) { BeginTime = TimeSpan.FromMilliseconds(300), EasingFunction = cubic });
-        Anim.FadeUp(SplashTitle, 380, 14, 450);
-        Anim.FadeUp(SplashSub, 520, 10, 450);
-
-        var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(420)) { BeginTime = TimeSpan.FromMilliseconds(1450) };
-        fade.Completed += (_, _) =>
-        {
-            Splash.Visibility = Visibility.Collapsed;
-            if (Host.Content is UIElement page) Anim.SlideIn(page, 0);
-        };
-        Splash.BeginAnimation(OpacityProperty, fade);
     }
 
     private void OnSessions() => Dispatcher.BeginInvoke(() =>
@@ -251,38 +152,9 @@ public partial class MainWindow : Window
         var sessions = Launcher.Sessions;
         int running = Math.Max(sessions.Count, RobloxService.RunningCount());
         var inGame = sessions.FirstOrDefault(s => s.InGame);
-        StatusText.Text = running == 0 ? "Roblox idle" : inGame != null ? "In game" : running > 1 ? $"{running} running" : "Roblox open";
-        StatusDot.Fill = (Brush)FindResource(running > 0 ? "Success" : "Faint");
-        if (running > 0 && Anim.On)
-        {
-            var d = TimeSpan.FromSeconds(1.6);
-            StatusPulse.BeginAnimation(OpacityProperty, new DoubleAnimation(0.7, 0, d) { RepeatBehavior = RepeatBehavior.Forever });
-            PulseScale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.6, 1.8, d) { RepeatBehavior = RepeatBehavior.Forever });
-            PulseScale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.6, 1.8, d) { RepeatBehavior = RepeatBehavior.Forever });
-        }
-        else StatusPulse.BeginAnimation(OpacityProperty, null);
-        Dispatcher.BeginInvoke(FitNav, System.Windows.Threading.DispatcherPriority.Loaded);
-    }
-
-    private RadioButton? Checked => NavPanel.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true);
-
-    private void MoveIndicator(bool animate)
-    {
-        var rb = Checked;
-        if (rb == null || rb.ActualWidth == 0) return;
-        var x = rb.TranslatePoint(new Point(0, 0), NavPanel).X;
-        if (!animate || !Anim.On)
-        {
-            IndicatorX.BeginAnimation(TranslateTransform.XProperty, null);
-            Indicator.BeginAnimation(WidthProperty, null);
-            IndicatorX.X = x;
-            Indicator.Width = rb.ActualWidth;
-            return;
-        }
-        var ease = new QuinticEase { EasingMode = EasingMode.EaseOut };
-        var dur = TimeSpan.FromMilliseconds(420);
-        IndicatorX.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(x, dur) { EasingFunction = ease });
-        Indicator.BeginAnimation(WidthProperty, new DoubleAnimation(rb.ActualWidth, dur) { EasingFunction = ease });
+        StatusText.Text = running == 0 ? "Roblox is closed" : inGame != null ? "In game" : running > 1 ? $"{running} Roblox windows" : "Roblox is open";
+        // "Success" is made for panels and would be hard to see on the colored sidebars, so the dot takes the text color there.
+        StatusDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, running > 0 ? "SideText" : "SideMuted");
     }
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
@@ -302,18 +174,11 @@ public partial class MainWindow : Window
         if (sender != NavHome) _home = null;
         Settings.Save();
         Host.Content = page;
-        FitNav();
-        if (IsLoaded) Dispatcher.BeginInvoke(() => MoveIndicator(true), System.Windows.Threading.DispatcherPriority.Loaded);
-        Anim.SlideIn(page);
+        Anim.FadeIn(page);
     }
 
-    public void Navigate(string key, bool skipSplash = false)
+    public void Navigate(string key)
     {
-        if (skipSplash)
-        {
-            _splashDone = true;
-            Splash.Visibility = Visibility.Collapsed;
-        }
         RadioButton target = key switch
         {
             "servers" => NavServers,

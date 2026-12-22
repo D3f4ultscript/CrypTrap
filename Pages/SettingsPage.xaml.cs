@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Windows;
@@ -18,6 +18,29 @@ public class CleanItem
     public long Size { get; set; }
     public string SizeText => Format.Size(Size);
     public Action Clean { get; set; } = () => { };
+}
+
+// The colors of one theme for its preview tile.
+public class ThemeCard
+{
+    private readonly Dictionary<string, Color> _colors;
+
+    public ThemeCard(ThemeDef theme)
+    {
+        Name = theme.Name;
+        _colors = Palette.Build(theme);
+    }
+
+    public string Name { get; }
+    public Brush Bg => Get("Bg");
+    public Brush Side => Get("Side");
+    public Brush SideText => Get("SideText");
+    public Brush Panel => Get("Panel");
+    public Brush Text => Get("Text");
+    public Brush Muted => Get("Muted");
+    public Brush Accent => Get("Accent");
+
+    private SolidColorBrush Get(string key) => new(_colors[key]);
 }
 
 public partial class SettingsPage : UserControl
@@ -44,18 +67,18 @@ public partial class SettingsPage : UserControl
 
     private void BuildThemes()
     {
-        foreach (var t in App.Themes)
+        foreach (var t in Palette.Themes)
         {
-            var rb = new RadioButton
+            var tile = new RadioButton
             {
-                Style = (Style)FindResource("Swatch"),
-                Background = App.ThemePreview(t),
-                Content = t.Name,
+                Style = (Style)FindResource("ThemeTile"),
+                DataContext = new ThemeCard(t),
                 Tag = t.Key,
-                IsChecked = t.Key == Settings.Current.Theme,
+                IsChecked = t == Palette.Find(Settings.Current.Theme),
             };
-            rb.Checked += Theme_Checked;
-            ThemeList.Items.Add(rb);
+            System.Windows.Automation.AutomationProperties.SetName(tile, t.Name);
+            tile.Checked += Theme_Checked;
+            (t.IsLight ? LightThemes : DarkThemes).Children.Add(tile);
         }
     }
 
@@ -88,11 +111,7 @@ public partial class SettingsPage : UserControl
         Settings.Save();
     }
 
-    private void Motion_Click(object sender, RoutedEventArgs e)
-    {
-        Settings.Save();
-        ToastWindow.Show("Motion", Settings.Current.ReduceMotion ? "Animations reduced. Restart CrypTrap for the background." : "Animations on. Restart CrypTrap for the background.", "");
-    }
+    private void Motion_Click(object sender, RoutedEventArgs e) => Settings.Save();
 
     private void Tab_Changed(object sender, RoutedEventArgs e)
     {
@@ -107,13 +126,13 @@ public partial class SettingsPage : UserControl
         if (TabLogs.IsChecked == true) LoadLog();
 
         UIElement shown = TabGeneral.IsChecked == true ? GeneralView : TabStorage.IsChecked == true ? StorageView : TabLogs.IsChecked == true ? LogsView : AboutView;
-        Anim.FadeUp(shown, 0, 14);
+        Anim.FadeIn(shown);
     }
 
     private void UpdateDefault()
     {
         var on = RobloxService.IsDefaultLauncher();
-        DefaultDot.Fill = (Brush)FindResource(on ? "Success" : "Faint");
+        DefaultDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, on ? "Success" : "Faint");
         DefaultText.Text = on ? "CrypTrap is your default launcher" : "Roblox uses its own launcher right now";
     }
 

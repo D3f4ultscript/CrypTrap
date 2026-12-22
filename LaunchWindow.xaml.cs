@@ -20,8 +20,8 @@ public partial class LaunchWindow : Window
         Status.Text = text;
         if (percent > 0 && percent < 100)
         {
-            Ring.IsIndeterminate = false;
-            Ring.AnimateTo(percent);
+            Bar.IsIndeterminate = false;
+            Bar.AnimateTo(percent);
             Percent.Text = $"{percent:0}%";
         }
         else Percent.Text = "";
@@ -29,8 +29,8 @@ public partial class LaunchWindow : Window
 
     private void Finish()
     {
-        Ring.IsIndeterminate = false;
-        Ring.AnimateTo(100);
+        Bar.IsIndeterminate = false;
+        Bar.AnimateTo(100);
         Status.Text = "Have fun!";
     }
 

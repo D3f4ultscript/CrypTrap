@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -89,12 +89,12 @@ public partial class ServersPage : UserControl
         Empty.Visibility = Visibility.Collapsed;
         DiscoverScroll.Visibility = Visibility.Visible;
         DiscoverScroll.ScrollToTop();
-        Anim.FadeUp(DiscoverScroll, 0, 14);
+        Anim.FadeIn(DiscoverScroll);
     }
 
     private async Task ShowDiscoverAsync()
     {
-        var view = EnterDiscover("DISCOVER", true);
+        var view = EnterDiscover("Discover", true);
         ShowEmpty("Loading games...", "", true);
         try
         {
@@ -120,7 +120,7 @@ public partial class ServersPage : UserControl
             await OpenGameAsync(id);
             return;
         }
-        var view = EnterDiscover($"RESULTS FOR \"{text.ToUpperInvariant()}\"", false);
+        var view = EnterDiscover($"Results for \"{text}\"", false);
         ShowEmpty("Searching...", "", true);
         try
         {
@@ -150,13 +150,13 @@ public partial class ServersPage : UserControl
         if (!string.IsNullOrEmpty(game.Creator)) bits.Add("by " + game.Creator);
         if (game.Playing > 0) bits.Add($"{game.Playing:N0} playing now");
         if (game.Visits > 0) bits.Add($"{game.Visits:N0} visits");
-        GameSub.Text = string.Join("   ·   ", bits);
+        GameSub.Text = string.Join(", ", bits);
         try { GameIcon.ImageSource = string.IsNullOrEmpty(game.IconUrl) ? null : new BitmapImage(new Uri(game.IconUrl)); } catch { }
         UpdateFav();
         if (GameCard.Visibility != Visibility.Visible)
         {
             GameCard.Visibility = Visibility.Visible;
-            Anim.FadeUp(GameCard);
+            Anim.FadeIn(GameCard);
         }
         await LoadServersAsync(reset: true);
     }
@@ -166,7 +166,7 @@ public partial class ServersPage : UserControl
         if (_game == null) return;
         var fav = Favorites.Contains(_game.PlaceId);
         FavIcon.Text = fav ? "" : "";
-        FavIcon.Foreground = fav ? (System.Windows.Media.Brush)FindResource("Warn") : (System.Windows.Media.Brush)FindResource("Muted");
+        FavIcon.SetResourceReference(TextBlock.ForegroundProperty, fav ? "Warn" : "Muted");
         FavBtn.ToolTip = fav ? "Remove from favorites" : "Add to favorites";
     }
 
@@ -219,7 +219,7 @@ public partial class ServersPage : UserControl
         Empty.Visibility = Visibility.Collapsed;
         ListArea.Visibility = Visibility.Visible;
         var open = _servers.Count(s => !s.Full);
-        CountText.Text = $"{_servers.Count} servers  ·  {open} with free slots  ·  {_servers.Sum(s => s.Playing):N0} players";
+        CountText.Text = $"{_servers.Count} servers, {open} with free slots, {_servers.Sum(s => s.Playing):N0} players";
         MoreBtn.IsEnabled = _cursor != null;
     }
 

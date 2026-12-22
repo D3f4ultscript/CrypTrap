@@ -1,4 +1,4 @@
-﻿using WinForms = System.Windows.Forms;
+using WinForms = System.Windows.Forms;
 
 namespace CrypTrap.Services;
 
@@ -13,15 +13,10 @@ public static class Tray
         var menu = new WinForms.ContextMenuStrip
         {
             ShowImageMargin = false,
-            BackColor = System.Drawing.Color.FromArgb(18, 18, 28),
-            ForeColor = System.Drawing.Color.FromArgb(235, 235, 245),
-            Renderer = new WinForms.ToolStripProfessionalRenderer(new DarkColors()),
         };
         menu.Items.Add("Open CrypTrap", null, (_, _) => open());
         menu.Items.Add("Launch Roblox", null, (_, _) => launch());
         var favMenu = new WinForms.ToolStripMenuItem("Favorites");
-        favMenu.DropDown.BackColor = menu.BackColor;
-        favMenu.DropDown.ForeColor = menu.ForeColor;
         menu.Items.Add(favMenu);
         var lastItem = new WinForms.ToolStripMenuItem("Rejoin last server");
         menu.Items.Add(lastItem);
@@ -40,6 +35,7 @@ public static class Tray
             var l = last();
             rejoin = l?.Rejoin;
             lastItem.Enabled = l != null;
+            ApplyTheme(menu, favMenu);
             lastItem.Text = l == null ? "Rejoin last server" : "Rejoin " + (l.Value.Name.Length > 30 ? l.Value.Name[..30] + "..." : l.Value.Name).Replace("&", "&&");
         };
 
@@ -68,18 +64,31 @@ public static class Tray
         _icon = null;
     }
 
-    private class DarkColors : WinForms.ProfessionalColorTable
+    // The menu is colored each time it opens, so it always matches the current theme.
+    private static void ApplyTheme(WinForms.ContextMenuStrip menu, WinForms.ToolStripMenuItem favorites)
     {
-        private static readonly System.Drawing.Color Bg = System.Drawing.Color.FromArgb(18, 18, 28);
-        private static readonly System.Drawing.Color Hover = System.Drawing.Color.FromArgb(40, 36, 64);
-        public override System.Drawing.Color ToolStripDropDownBackground => Bg;
-        public override System.Drawing.Color MenuItemSelected => Hover;
-        public override System.Drawing.Color MenuItemBorder => Hover;
-        public override System.Drawing.Color MenuBorder => System.Drawing.Color.FromArgb(50, 50, 70);
-        public override System.Drawing.Color SeparatorDark => System.Drawing.Color.FromArgb(50, 50, 70);
-        public override System.Drawing.Color SeparatorLight => Bg;
-        public override System.Drawing.Color ImageMarginGradientBegin => Bg;
-        public override System.Drawing.Color ImageMarginGradientMiddle => Bg;
-        public override System.Drawing.Color ImageMarginGradientEnd => Bg;
+        var colors = Palette.Build(Palette.Find(Settings.Current.Theme));
+        System.Drawing.Color Get(string key) => System.Drawing.Color.FromArgb(colors[key].R, colors[key].G, colors[key].B);
+        var renderer = new WinForms.ToolStripProfessionalRenderer(new MenuColors(Get("Panel"), Get("RaisedHover"), Get("Edge"))) { RoundedEdges = false };
+        foreach (var strip in new WinForms.ToolStripDropDown[] { menu, favorites.DropDown })
+        {
+            strip.Renderer = renderer;
+            strip.BackColor = Get("Panel");
+            strip.ForeColor = Get("Text");
+            foreach (WinForms.ToolStripItem item in strip.Items) item.ForeColor = Get("Text");
+        }
+    }
+
+    private class MenuColors(System.Drawing.Color back, System.Drawing.Color hover, System.Drawing.Color line) : WinForms.ProfessionalColorTable
+    {
+        public override System.Drawing.Color ToolStripDropDownBackground => back;
+        public override System.Drawing.Color MenuItemSelected => hover;
+        public override System.Drawing.Color MenuItemBorder => hover;
+        public override System.Drawing.Color MenuBorder => line;
+        public override System.Drawing.Color SeparatorDark => line;
+        public override System.Drawing.Color SeparatorLight => back;
+        public override System.Drawing.Color ImageMarginGradientBegin => back;
+        public override System.Drawing.Color ImageMarginGradientMiddle => back;
+        public override System.Drawing.Color ImageMarginGradientEnd => back;
     }
 }

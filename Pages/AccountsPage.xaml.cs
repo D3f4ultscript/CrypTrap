@@ -30,7 +30,7 @@ public class GroupView
         {
             var n = Members.Count;
             var delay = Group.DelaySeconds > 0 ? $"{Group.DelaySeconds}s between accounts" : "no delay";
-            return $"{(n == 1 ? "1 account" : n + " accounts")}   ·   {Group.ModeText}   ·   {delay}";
+            return $"{(n == 1 ? "1 account" : n + " accounts")}, {Group.ModeText.ToLowerInvariant()}, {delay}";
         }
     }
 }
@@ -68,8 +68,8 @@ public partial class AccountsPage : UserControl
         NoAccounts.Visibility = accounts.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         NoGroups.Visibility = groups.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         ActiveText.Text = Settings.Current.ActiveAccount == 0 && string.IsNullOrEmpty(Settings.Current.ActiveGroup)
-            ? "Top bar launches plain Roblox (no account). Pick one with the check mark button, or in the top bar."
-            : "Top bar launches as: " + Accounts.ActiveLabel();
+            ? "Play starts plain Roblox without an account. Pick one with the check mark button, or at the bottom of the sidebar."
+            : "Play starts Roblox as: " + Accounts.ActiveLabel();
     }
 
     // ---- Game box ----
@@ -106,12 +106,12 @@ public partial class AccountsPage : UserControl
         {
             var uri = ResolveUri();
             StatusArea.Visibility = Visibility.Visible;
-            Ring.IsIndeterminate = true;
+            Bar.IsIndeterminate = true;
             StatusText.Text = "Starting...";
             var progress = new Progress<(string Text, double Percent)>(p => StatusText.Text = p.Text);
             await work(uri, progress);
-            Ring.IsIndeterminate = false;
-            Ring.AnimateTo(100);
+            Bar.IsIndeterminate = false;
+            Bar.AnimateTo(100);
             StatusText.Text = "Roblox is starting.";
             await Task.Delay(1400);
         }
@@ -123,8 +123,8 @@ public partial class AccountsPage : UserControl
         finally
         {
             _busy = false;
-            Ring.IsIndeterminate = false;
-            Ring.Reset();
+            Bar.IsIndeterminate = false;
+            Bar.Reset();
             StatusArea.Visibility = Visibility.Collapsed;
         }
     }
@@ -259,7 +259,7 @@ public partial class AccountsPage : UserControl
         }
         var current = Accounts.FindGroup(g.Id) ?? g;
         var result = Dialog.Checklist(Owner, current.Name, "Accounts in this group", all.Select(a => a.Title).ToList(), all.Select(a => current.Members.Contains(a.UserId)).ToList(), "Save",
-            all.Select(a => string.Join("   ·   ", new[] { a.DisplayName, "@" + a.Name, "ID " + a.UserId }.Where(x => x.Length > 1 && x != a.Title))).ToList(),
+            all.Select(a => string.Join(", ", new[] { a.DisplayName, "@" + a.Name, "ID " + a.UserId }.Where(x => x.Length > 1 && x != a.Title))).ToList(),
             all.Select(a => a.AvatarUrl).ToList());
         if (result == null) return;
         try

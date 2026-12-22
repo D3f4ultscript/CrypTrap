@@ -1,32 +1,14 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
 using CrypTrap.Services;
 
 namespace CrypTrap;
 
-public record ThemeDef(string Key, string Name, Color C1, Color C2, Color C3, bool Flat = false);
-
 public partial class App : Application
 {
     public static MainWindow? Shell { get; private set; }
     private static bool _exiting;
-
-    public static readonly ThemeDef[] Themes =
-    {
-        new("default", "Default", C("#EC4899"), C("#EC4899"), C("#EC4899"), true),
-        new("neon", "Neon", C("#22D3EE"), C("#EC4899"), C("#8B5CF6")),
-        new("sunset", "Sunset", C("#FB923C"), C("#F43F5E"), C("#EC4899")),
-        new("toxic", "Toxic", C("#A3E635"), C("#22D3EE"), C("#10B981")),
-        new("blood", "Blood", C("#F43F5E"), C("#A855F7"), C("#DC2626")),
-        new("ice", "Ice", C("#7DD3FC"), C("#818CF8"), C("#38BDF8")),
-        new("gold", "Gold", C("#FCD34D"), C("#F472B6"), C("#F59E0B")),
-        new("matrix", "Matrix", C("#4ADE80"), C("#16A34A"), C("#22C55E")),
-        new("mint", "Mint", C("#6EE7B7"), C("#A78BFA"), C("#34D399")),
-        new("royal", "Royal", C("#A78BFA"), C("#F472B6"), C("#6366F1")),
-    };
-
-    private static Color C(string hex) => (Color)ColorConverter.ConvertFromString(hex);
 
     private void OnStartup(object sender, StartupEventArgs e)
     {
@@ -113,7 +95,7 @@ public partial class App : Application
             }
             ShowMain();
             var page = Array.IndexOf(args, "--page");
-            if (page >= 0 && page + 1 < args.Length) Shell?.Navigate(args[page + 1], skipSplash: true);
+            if (page >= 0 && page + 1 < args.Length) Shell?.Navigate(args[page + 1]);
             return;
         }
 
@@ -161,7 +143,7 @@ public partial class App : Application
     private static void UpdateTrayText()
     {
         var n = Launcher.ActiveSessions;
-        Tray.SetText(n == 0 ? "CrypTrap" : $"CrypTrap · Roblox running ({n})");
+        Tray.SetText(n == 0 ? "CrypTrap" : $"CrypTrap, Roblox running ({n})");
     }
 
     private void OnSessionsChanged()
@@ -203,57 +185,13 @@ public partial class App : Application
 
     public static void ApplyTheme(string key)
     {
-        var t = Themes.FirstOrDefault(x => x.Key == key) ?? Themes[0];
-        var r = Current.Resources;
-        r["AccentColor1"] = t.C1;
-        r["AccentColor2"] = t.C2;
-        r["AccentColor3"] = t.C3;
-        r["Accent1"] = Frozen(new SolidColorBrush(t.C1));
-        r["Accent2"] = Frozen(new SolidColorBrush(t.C2));
-        r["Accent3"] = Frozen(new SolidColorBrush(t.C3));
-        r["AccentSoft"] = Frozen(new SolidColorBrush(Color.FromArgb(0x24, t.C1.R, t.C1.G, t.C1.B)));
-        var line = Frozen(Gradient(t, new Point(0, 0.5), new Point(1, 0.5)));
-        var diag = Frozen(Gradient(t, new Point(0, 0), new Point(1, 1)));
-        r["AccentGradient"] = line;
-        r["AccentGradientDiag"] = diag;
-        if (t.Flat)
+        var colors = Palette.Build(Palette.Find(key));
+        foreach (var (name, color) in colors)
         {
-            r["Glow"] = Brushes.Transparent;
-            r["GlowDiag"] = Brushes.Transparent;
-            r["GlowColor"] = Colors.Transparent;
-            r["Blob1"] = Brushes.Transparent;
-            r["Blob2"] = Brushes.Transparent;
-            r["Blob3"] = Brushes.Transparent;
-            return;
+            var brush = new SolidColorBrush(color);
+            brush.Freeze();
+            Current.Resources[name] = brush;
         }
-        r["Glow"] = line;
-        r["GlowDiag"] = diag;
-        r["GlowColor"] = t.C3;
-        r["Blob1"] = Frozen(Blob(t.C1, 0x70));
-        r["Blob2"] = Frozen(Blob(t.C2, 0x60));
-        r["Blob3"] = Frozen(Blob(t.C3, 0x68));
-    }
-
-    public static Brush ThemePreview(ThemeDef t) => Frozen(Gradient(t, new Point(0, 0), new Point(1, 1)));
-
-    private static LinearGradientBrush Gradient(ThemeDef t, Point a, Point b) => new(new GradientStopCollection
-    {
-        new GradientStop(t.C1, 0),
-        new GradientStop(t.C3, 0.5),
-        new GradientStop(t.C2, 1),
-    }, a, b);
-
-    private static RadialGradientBrush Blob(Color c, byte alpha) => new(new GradientStopCollection
-    {
-        new GradientStop(Color.FromArgb(alpha, c.R, c.G, c.B), 0),
-        new GradientStop(Color.FromArgb((byte)(alpha / 3), c.R, c.G, c.B), 0.45),
-        new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 1),
-    });
-
-    private static T Frozen<T>(T b) where T : Freezable
-    {
-        b.Freeze();
-        return b;
     }
 
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)

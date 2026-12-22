@@ -123,26 +123,21 @@ public partial class StatsPage : UserControl
     }
 
     // One bar that grows from the bottom of its column, with the whole column as hover area.
-    private static Grid Bar(double height, string tooltip, Brush? fill, double gap, double width, bool animate, int delay)
+    private static Grid Bar(double height, string tooltip, string fill, double gap, bool animate, int delay)
     {
         var column = new Grid { Background = Brushes.Transparent, ToolTip = tooltip };
         ToolTipService.SetInitialShowDelay(column, 100);
         var bar = new Border
         {
-            CornerRadius = new CornerRadius(Math.Min(4, width / 2)),
             VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(gap, 0, gap, 0),
         };
-        if (fill != null) bar.Background = fill;
-        else bar.SetResourceReference(Border.BackgroundProperty, "Accent1");
+        bar.SetResourceReference(Border.BackgroundProperty, fill);
         column.Children.Add(bar);
         if (animate) Anim.AnimateHeight(bar, height, delay);
         else bar.Height = height;
         return column;
     }
-
-    private static readonly Brush GridLine = new SolidColorBrush(Color.FromArgb(0x22, 255, 255, 255));
-    private static readonly Brush BaseLine = new SolidColorBrush(Color.FromArgb(0x48, 255, 255, 255));
 
     // Minute steps that give round numbers on the left side of a chart.
     private static readonly double[] Steps = { 1, 2, 5, 10, 15, 30, 60, 120, 180, 240, 360, 480, 720, 1440, 2880, 4320, 7200, 14400 };
@@ -161,14 +156,15 @@ public partial class StatsPage : UserControl
         for (var i = 0; i <= count; i++)
         {
             var y = height * i / count;
-            lines.Children.Add(new Border
+            var line = new Border
             {
                 Height = 1,
                 VerticalAlignment = VerticalAlignment.Bottom,
                 Margin = new Thickness(0, 0, 0, y + 8),
-                Background = i == 0 ? BaseLine : GridLine,
                 SnapsToDevicePixels = true,
-            });
+            };
+            line.SetResourceReference(Border.BackgroundProperty, i == 0 ? "Faint" : "Line");
+            lines.Children.Add(line);
             var text = AxisText(Mark(step * i), HorizontalAlignment.Right);
             text.VerticalAlignment = VerticalAlignment.Bottom;
             text.Margin = new Thickness(0, 0, 8, y);
@@ -201,7 +197,7 @@ public partial class StatsPage : UserControl
             };
             var tip = string.Join("\n", new[] { $"{when}: {Time(b.Minutes)}" }
                 .Concat(b.Games.Select(g => $"{_data.Game(g.PlaceId).Name}  {Time(g.Minutes)}")));
-            Chart.Children.Add(Bar(BarHeight(b.Minutes, top, 240), tip, null, gap, 8, animate, 120 + i * 12));
+            Chart.Children.Add(Bar(BarHeight(b.Minutes, top, 240), tip, "Accent", gap, animate, 120 + i * 12));
         }
         BuildAxis(r);
     }
@@ -241,14 +237,13 @@ public partial class StatsPage : UserControl
         PeakText.Text = r.Minutes < 1 ? "Nothing played in this time." : $"Most often between {peak}:00 and {(peak + 3) % 24}:00";
 
         HourChart.Children.Clear();
-        var soft = new SolidColorBrush((Color)FindResource("AccentColor1")) { Opacity = 0.55 };
         var hourTop = Scale(HourScale, HourLines, Math.Max(1, r.Hours.Max()), 110, 4);
         for (var h = 0; h < 24; h++)
         {
             var minutes = r.Hours[h];
             var inPeak = r.Minutes >= 1 && (h - peak + 24) % 24 < 3;
             HourChart.Children.Add(Bar(BarHeight(minutes, hourTop, 110), $"{h}:00 to {(h + 1) % 24}:00: {Time(minutes)}",
-                inPeak ? null : soft, 1.2, 5, animate, 200 + h * 10));
+                inPeak ? "Accent" : "AccentQuiet", 1.2, animate, 200 + h * 10));
         }
 
         DayChart.Children.Clear();
@@ -258,22 +253,21 @@ public partial class StatsPage : UserControl
         for (var d = 0; d < 7; d++)
         {
             var minutes = r.Weekdays[d];
-            DayChart.Children.Add(Bar(BarHeight(minutes, dayTop, 70), $"{names[d]}: {Time(minutes)}", null, 4, 8, animate, 300 + d * 30));
+            DayChart.Children.Add(Bar(BarHeight(minutes, dayTop, 70), $"{names[d]}: {Time(minutes)}", "Accent", 4, animate, 300 + d * 30));
             DayNames.Children.Add(AxisText(names[d], HorizontalAlignment.Center));
         }
     }
 
     private void BuildCalendar(StatsReport r)
     {
-        var accent = (Color)FindResource("AccentColor1");
-        var levels = new[] { Color.FromArgb(0x14, 255, 255, 255) }
-            .Concat(new byte[] { 0x45, 0x78, 0xB4, 0xFF }.Select(a => Color.FromArgb(a, accent.R, accent.G, accent.B)))
-            .Select(c => (Brush)new SolidColorBrush(c)).ToArray();
+        var empty = ((SolidColorBrush)FindResource("Raised")).Color;
+        var accent = ((SolidColorBrush)FindResource("Accent")).Color;
+        var levels = new[] { 0, 0.3, 0.52, 0.76, 1 }.Select(a => (Brush)new SolidColorBrush(Palette.Mix(empty, accent, a))).ToArray();
 
         Legend.Children.Clear();
         Legend.Children.Add(AxisText("Less", HorizontalAlignment.Left));
         foreach (var brush in levels)
-            Legend.Children.Add(new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(3), Background = brush, Margin = new Thickness(4, 2, 0, 0), VerticalAlignment = VerticalAlignment.Top });
+            Legend.Children.Add(new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(1), Background = brush, Margin = new Thickness(4, 2, 0, 0), VerticalAlignment = VerticalAlignment.Top });
         var more = AxisText("More", HorizontalAlignment.Left);
         more.Margin = new Thickness(6, 0, 0, 0);
         Legend.Children.Add(more);
@@ -309,7 +303,7 @@ public partial class StatsPage : UserControl
                 var level = minutes <= 0 ? 0 : minutes < 30 ? 1 : minutes < 90 ? 2 : minutes < 180 ? 3 : 4;
                 var cell = new Border
                 {
-                    CornerRadius = new CornerRadius(3),
+                    CornerRadius = new CornerRadius(1),
                     Margin = new Thickness(1.5),
                     Background = levels[level],
                     ToolTip = $"{StatsReport.Date(day, "ddd, d MMM")}: {Time(minutes)}",

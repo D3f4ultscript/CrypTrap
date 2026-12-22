@@ -55,7 +55,7 @@ public partial class VersionsPage : UserControl
             v.Guid.Contains(q, StringComparison.OrdinalIgnoreCase) ||
             v.FileVersion.Contains(q) || v.DateText.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
         AllList.ItemsSource = items;
-        AllCount.Text = $"{items.Count} versions  ·  click one to select it";
+        AllCount.Text = $"{items.Count} versions, click one to select it";
     }
 
     private string? ActiveGuid
@@ -99,7 +99,7 @@ public partial class VersionsPage : UserControl
             Guid = g,
             Active = g == active,
             Info = (SizeCache.TryGetValue(g, out var size) ? Format.Size(size) : "measuring...")
-                   + (g == _latest ? "  ·  latest" : "") + (g == active ? "  ·  in use" : ""),
+                   + (g == _latest ? ", latest" : "") + (g == active ? ", in use" : ""),
         }).ToList();
         FillSizes(guids);
         InstalledList.ItemsSource = list;
@@ -187,8 +187,8 @@ public partial class VersionsPage : UserControl
         _busy = true;
         DownloadBtn.IsEnabled = false;
         ProgressArea.Visibility = Visibility.Visible;
-        Ring.IsIndeterminate = true;
-        Anim.FadeUp(ProgressArea, 0, 8);
+        Bar.IsIndeterminate = true;
+        Anim.FadeIn(ProgressArea);
         try
         {
             var progress = new Progress<(string Text, double Percent)>(p =>
@@ -197,8 +197,8 @@ public partial class VersionsPage : UserControl
                 PercentText.Text = p.Percent > 0 ? $"{p.Percent:0}%" : "";
                 if (p.Percent > 0)
                 {
-                    Ring.IsIndeterminate = false;
-                    Ring.AnimateTo(p.Percent);
+                    Bar.IsIndeterminate = false;
+                    Bar.AnimateTo(p.Percent);
                 }
             });
             await RobloxService.InstallAsync(g, progress);
@@ -216,8 +216,8 @@ public partial class VersionsPage : UserControl
             _busy = false;
             DownloadBtn.IsEnabled = true;
             ProgressArea.Visibility = Visibility.Collapsed;
-            Ring.IsIndeterminate = false;
-            Ring.Reset();
+            Bar.IsIndeterminate = false;
+            Bar.Reset();
         }
     }
 

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -161,7 +161,7 @@ public static class Launcher
         await LaunchAsync(RobloxService.DeeplinkFor(s.PlaceId, pick.Id), progress, s.Account);
     }
 
-    // Launches with whatever account or group is selected in the top bar (or plain Roblox when none is).
+    // Launches with whatever account or group is selected in the sidebar (or plain Roblox when none is).
     public static async Task LaunchActiveAsync(string? uri, IProgress<(string Text, double Percent)> progress)
     {
         var s = Settings.Current;
@@ -172,7 +172,7 @@ public static class Launcher
         if (s.AskAccount && Accounts.All().Count > 0)
             (account, group) = AskTarget(account, group);
         else if (group == null && account == null && s.ActiveAccount != 0)
-            throw new Exception("The selected account was removed. Pick another one in the top bar.");
+            throw new Exception("The selected account was removed. Pick another one in the sidebar.");
 
         if ((group != null || account != null) && string.IsNullOrWhiteSpace(uri))
         {

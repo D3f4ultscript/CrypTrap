@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using CrypTrap.Controls;
@@ -69,7 +69,7 @@ public partial class LibraryPage : UserControl
         if (!IsLoaded) return;
         UpdateView();
         UIElement target = ShowingFav ? FavArea : HistList;
-        if (target.Visibility == Visibility.Visible) Anim.SlideIn(target, ShowingFav ? -30 : 30);
+        if (target.Visibility == Visibility.Visible) Anim.FadeIn(target);
     }
 
     private void Search_Changed(object sender, TextChangedEventArgs e)

@@ -1,9 +1,8 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Effects;
 using System.Windows.Threading;
 
 namespace CrypTrap;
@@ -29,8 +28,8 @@ public static class Dialog
         };
         if (owner != null && owner.IsVisible) win.Owner = owner;
 
-        var stack = new StackPanel { Margin = new Thickness(26, 24, 26, 22) };
-        stack.Children.Add(new TextBlock { Text = title, FontSize = 19, FontWeight = FontWeights.Bold });
+        var stack = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
+        stack.Children.Add(new TextBlock { Text = title, Style = (Style)R("Figure"), FontSize = 20, TextWrapping = TextWrapping.Wrap });
         if (!string.IsNullOrEmpty(text))
             stack.Children.Add(new TextBlock
             {
@@ -47,47 +46,20 @@ public static class Dialog
         buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 22, 0, 0) };
         stack.Children.Add(buttons);
 
-        var root = new Grid { Margin = new Thickness(16) };
-        root.Children.Add(new Border
+        var root = new Border
         {
-            CornerRadius = new CornerRadius(20),
-            Background = (Brush)R("AccentGradientDiag"),
-            Opacity = 0.3,
-            Margin = new Thickness(12),
-            Effect = new BlurEffect { Radius = 26 },
-        });
-        var card = new Border
-        {
-            Background = new SolidColorBrush(Color.FromArgb(0xF4, 0x0B, 0x0B, 0x13)),
-            BorderBrush = (Brush)R("GlassEdge"),
+            Background = (Brush)R("Bg"),
+            BorderBrush = (Brush)R("Edge"),
             BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(20),
+            CornerRadius = (CornerRadius)R("PanelCorner"),
+            UseLayoutRounding = true,
             Child = stack,
         };
-        root.Children.Add(card);
-        root.Children.Add(new Border
-        {
-            Height = 2,
-            Margin = new Thickness(40, 0, 40, 0),
-            VerticalAlignment = VerticalAlignment.Top,
-            CornerRadius = new CornerRadius(1),
-            Background = (Brush)R("AccentGradient"),
-        });
         root.MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) win.DragMove(); };
         win.Content = root;
         win.KeyDown += (_, e) => { if (e.Key == Key.Escape) win.Close(); };
 
-        var scale = new ScaleTransform(0.94, 0.94);
-        root.RenderTransformOrigin = new Point(0.5, 0.5);
-        root.RenderTransform = scale;
-        win.Loaded += (_, _) =>
-        {
-            var d = TimeSpan.FromMilliseconds(220);
-            var ease = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.4 };
-            root.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, d));
-            scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.94, 1, d) { EasingFunction = ease });
-            scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.94, 1, d) { EasingFunction = ease });
-        };
+        win.Loaded += (_, _) => Controls.Anim.FadeIn(root);
         return win;
     }
 
@@ -101,7 +73,7 @@ public static class Dialog
     public static void Info(Window? owner, string title, string text)
     {
         var win = Shell(owner, title, text, null, out var buttons);
-        buttons.Children.Add(Btn("OK", "Neon", win.Close));
+        buttons.Children.Add(Btn("OK", "BtnPrimary", win.Close));
         win.ShowDialog();
     }
 
@@ -109,8 +81,8 @@ public static class Dialog
     {
         var result = false;
         var win = Shell(owner, title, text, null, out var buttons);
-        buttons.Children.Add(Btn("Cancel", "GlassBtn", win.Close));
-        buttons.Children.Add(Btn(yes, danger ? "Danger" : "Neon", () => { result = true; win.Close(); }));
+        buttons.Children.Add(Btn("Cancel", "BtnSecondary", win.Close));
+        buttons.Children.Add(Btn(yes, danger ? "BtnDanger" : "BtnPrimary", () => { result = true; win.Close(); }));
         win.ShowDialog();
         return result;
     }
@@ -120,8 +92,8 @@ public static class Dialog
     {
         var result = false;
         var win = Shell(owner, title, text, body, out var buttons, width);
-        buttons.Children.Add(Btn("Cancel", "GlassBtn", win.Close));
-        buttons.Children.Add(Btn(yes, "Neon", () => { result = true; win.Close(); }));
+        buttons.Children.Add(Btn("Cancel", "BtnSecondary", win.Close));
+        buttons.Children.Add(Btn(yes, "BtnPrimary", () => { result = true; win.Close(); }));
         win.ShowDialog();
         return result;
     }
@@ -142,18 +114,18 @@ public static class Dialog
             if (avatars != null)
             {
                 var pic = new Grid { Width = 40, Height = 40, Margin = new Thickness(0, 0, 12, 0) };
-                pic.Children.Add(new System.Windows.Shapes.Ellipse { Fill = new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF)) });
+                pic.Children.Add(new System.Windows.Shapes.Rectangle { RadiusX = 3, RadiusY = 3, Fill = (Brush)R("RaisedHover") });
                 var brush = new ImageBrush { Stretch = Stretch.UniformToFill };
                 if (!string.IsNullOrEmpty(avatars[i]))
                     try { brush.ImageSource = new System.Windows.Media.Imaging.BitmapImage(new Uri(avatars[i])); } catch { }
-                pic.Children.Add(new System.Windows.Shapes.Ellipse { Fill = brush });
+                pic.Children.Add(new System.Windows.Shapes.Rectangle { RadiusX = 3, RadiusY = 3, Fill = brush });
                 DockPanel.SetDock(pic, Dock.Left);
                 row.Children.Add(pic);
             }
             var names = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             names.Children.Add(new TextBlock { Text = labels[i], FontSize = 13.5, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
             if (subs != null && !string.IsNullOrEmpty(subs[i]))
-                names.Children.Add(new TextBlock { Text = subs[i], FontSize = 11.5, Foreground = (Brush)R("Muted"), TextTrimming = TextTrimming.CharacterEllipsis });
+                names.Children.Add(new TextBlock { Text = subs[i], FontSize = 12, Foreground = (Brush)R("Muted"), TextTrimming = TextTrimming.CharacterEllipsis });
             row.Children.Add(names);
             list.Children.Add(row);
         }
@@ -175,7 +147,7 @@ public static class Dialog
         var none = new Button
         {
             Content = new TextBlock { Text = "No account (plain Roblox)" },
-            Style = (Style)R(noneSelected ? "Neon" : "GlassBtn"),
+            Style = (Style)R(noneSelected ? "BtnPrimary" : "BtnSecondary"),
             HorizontalContentAlignment = HorizontalAlignment.Left,
             Margin = new Thickness(0, 0, 0, 16),
         };
@@ -199,21 +171,21 @@ public static class Dialog
                     if (item.Avatar != "")
                     {
                         var pic = new Grid { Width = 30, Height = 30, Margin = new Thickness(0, 0, 10, 0) };
-                        pic.Children.Add(new System.Windows.Shapes.Ellipse { Fill = new SolidColorBrush(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF)) });
+                        pic.Children.Add(new System.Windows.Shapes.Rectangle { RadiusX = 3, RadiusY = 3, Fill = (Brush)R("RaisedHover") });
                         var brush = new ImageBrush { Stretch = Stretch.UniformToFill };
                         try { brush.ImageSource = new System.Windows.Media.Imaging.BitmapImage(new Uri(item.Avatar)); } catch { }
-                        pic.Children.Add(new System.Windows.Shapes.Ellipse { Fill = brush });
+                        pic.Children.Add(new System.Windows.Shapes.Rectangle { RadiusX = 3, RadiusY = 3, Fill = brush });
                         DockPanel.SetDock(pic, Dock.Left);
                         row.Children.Add(pic);
                     }
                     var names = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
                     names.Children.Add(new TextBlock { Text = item.Title, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
-                    if (item.Sub != "") names.Children.Add(new TextBlock { Text = item.Sub, FontSize = 11, Opacity = 0.7, TextTrimming = TextTrimming.CharacterEllipsis });
+                    if (item.Sub != "") names.Children.Add(new TextBlock { Text = item.Sub, FontSize = 12, Opacity = 0.8, TextTrimming = TextTrimming.CharacterEllipsis });
                     row.Children.Add(names);
                     var b = new Button
                     {
                         Content = row,
-                        Style = (Style)R(item.Selected ? "Neon" : "GlassBtn"),
+                        Style = (Style)R(item.Selected ? "BtnPrimary" : "BtnSecondary"),
                         HorizontalContentAlignment = HorizontalAlignment.Left,
                         Padding = new Thickness(12, 8, 12, 8),
                         Margin = new Thickness(0, 0, 6, 8),
@@ -225,7 +197,7 @@ public static class Dialog
             }
             search.TextChanged += (_, _) => Fill();
             Fill();
-            panel.Children.Add(new TextBlock { Text = $"{header} ({count})", FontSize = 11, FontWeight = FontWeights.Bold, Foreground = (Brush)R("Faint") });
+            panel.Children.Add(new TextBlock { Text = $"{header} ({count})", Style = (Style)R("H2") });
             panel.Children.Add(search);
             panel.Children.Add(new ScrollViewer { Height = 300, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = list });
             return panel;
@@ -233,19 +205,19 @@ public static class Dialog
 
         var accountItems = accounts.Select(a => (
             Title: a.Title,
-            Sub: string.Join("  ·  ", new[] { a.DisplayName != a.Title ? a.DisplayName : "", "@" + a.Name, a.Expired ? "login expired" : "" }.Where(x => x != "")),
+            Sub: string.Join(", ", new[] { a.DisplayName != a.Title ? a.DisplayName : "", "@" + a.Name, a.Expired ? "login expired" : "" }.Where(x => x != "")),
             Avatar: a.AvatarUrl ?? "",
             Selected: currentAccount == a.UserId && string.IsNullOrEmpty(currentGroup),
             Pick: (Action)(() => pickedAccount = a))).ToList();
         var groupItems = groups.Select(g => (
             Title: g.Name,
-            Sub: $"{Services.Accounts.MembersOf(g).Count} accounts  ·  {g.ModeText}",
+            Sub: $"{Services.Accounts.MembersOf(g).Count} accounts, {g.ModeText.ToLowerInvariant()}",
             Avatar: "",
             Selected: currentGroup == g.Id,
             Pick: (Action)(() => pickedGroup = g))).ToList();
 
-        var left = Column("ACCOUNTS", "Search accounts", accounts.Count, accountItems);
-        var right = Column("GROUPS", "Search groups", groups.Count, groupItems);
+        var left = Column("Accounts", "Search accounts", accounts.Count, accountItems);
+        var right = Column("Groups", "Search groups", groups.Count, groupItems);
         left.Margin = new Thickness(0, 0, 8, 0);
         right.Margin = new Thickness(8, 0, 0, 0);
         var cols = new Grid();
@@ -259,7 +231,7 @@ public static class Dialog
         body.Children.Add(none);
         body.Children.Add(cols);
         win = Shell(owner, title, text, body, out var buttons, 780);
-        buttons.Children.Add(Btn("Cancel", "GlassBtn", win.Close));
+        buttons.Children.Add(Btn("Cancel", "BtnSecondary", win.Close));
         win.ShowDialog();
         return (ok, pickedAccount, pickedGroup);
     }
@@ -276,7 +248,7 @@ public static class Dialog
             var b = new Button
             {
                 Content = new TextBlock { Text = labels[i], TextTrimming = TextTrimming.CharacterEllipsis, HorizontalAlignment = HorizontalAlignment.Left },
-                Style = (Style)R(i == selected ? "Neon" : "GlassBtn"),
+                Style = (Style)R(i == selected ? "BtnPrimary" : "BtnSecondary"),
                 HorizontalContentAlignment = HorizontalAlignment.Left,
                 Margin = new Thickness(0, 0, 0, 8),
             };
@@ -285,7 +257,7 @@ public static class Dialog
         }
         var body = new ScrollViewer { MaxHeight = 380, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = list };
         win = Shell(owner, title, text, body, out var buttons);
-        buttons.Children.Add(Btn("Cancel", "GlassBtn", win.Close));
+        buttons.Children.Add(Btn("Cancel", "BtnSecondary", win.Close));
         win.ShowDialog();
         return result;
     }
@@ -302,11 +274,11 @@ public static class Dialog
             Height = multiline ? 260 : double.NaN,
             VerticalContentAlignment = multiline ? VerticalAlignment.Top : VerticalAlignment.Center,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            FontFamily = multiline ? new FontFamily("Cascadia Mono, Consolas") : (FontFamily)R("UiFont"),
+            FontFamily = multiline ? (FontFamily)R("CodeFont") : (FontFamily)R("UiFont"),
         };
         var win = Shell(owner, title, text, box, out var buttons, multiline ? 600 : 460);
-        buttons.Children.Add(Btn("Cancel", "GlassBtn", win.Close));
-        buttons.Children.Add(Btn("OK", "Neon", () => { result = box.Text; win.Close(); }));
+        buttons.Children.Add(Btn("Cancel", "BtnSecondary", win.Close));
+        buttons.Children.Add(Btn("OK", "BtnPrimary", () => { result = box.Text; win.Close(); }));
         if (!multiline) box.KeyDown += (_, e) => { if (e.Key == Key.Enter) { result = box.Text; win.Close(); } };
         win.Loaded += (_, _) => { box.Focus(); box.SelectAll(); };
         win.ShowDialog();
@@ -324,7 +296,7 @@ public class ToastWindow : Window
         new ToastWindow(title, text, icon).Show();
     }
 
-    private readonly TranslateTransform _slide = new(60, 0);
+    private readonly TranslateTransform _slide = new(24, 0);
     private bool _closing;
 
     private ToastWindow(string title, string text, string icon)
@@ -335,7 +307,7 @@ public class ToastWindow : Window
         ShowInTaskbar = false;
         ShowActivated = false;
         Topmost = true;
-        Width = 380;
+        Width = 360;
         SizeToContent = SizeToContent.Height;
         ResizeMode = ResizeMode.NoResize;
         var res = Application.Current.Resources;
@@ -344,49 +316,34 @@ public class ToastWindow : Window
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition());
-        var iconBox = new Border
+        var mark = new TextBlock
         {
-            Width = 40,
-            Height = 40,
-            CornerRadius = new CornerRadius(12),
-            Background = (Brush)res["AccentGradientDiag"],
-            VerticalAlignment = VerticalAlignment.Center,
-            Child = new TextBlock
-            {
-                Text = icon,
-                FontFamily = (FontFamily)res["Icons"],
-                FontSize = 16,
-                Foreground = Brushes.White,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            },
+            Text = icon,
+            FontFamily = (FontFamily)res["Icons"],
+            FontSize = 18,
+            Foreground = (Brush)res["Accent"],
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 2, 0, 0),
         };
-        grid.Children.Add(iconBox);
-        var stack = new StackPanel { Margin = new Thickness(14, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        grid.Children.Add(mark);
+        var stack = new StackPanel { Margin = new Thickness(14, 0, 0, 0) };
         Grid.SetColumn(stack, 1);
-        stack.Children.Add(new TextBlock { Text = title.ToUpperInvariant(), FontSize = 10.5, FontWeight = FontWeights.Bold, Foreground = (Brush)res["Muted"] });
-        stack.Children.Add(new TextBlock { Text = text, FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+        stack.Children.Add(new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        stack.Children.Add(new TextBlock { Text = text, Style = (Style)res["Sub"], Margin = new Thickness(0, 2, 0, 0) });
         grid.Children.Add(stack);
 
-        var root = new Grid { Margin = new Thickness(12), RenderTransform = _slide };
-        root.Children.Add(new Border
+        Content = new Border
         {
-            CornerRadius = new CornerRadius(16),
-            Background = (Brush)res["AccentGradientDiag"],
-            Opacity = 0.35,
-            Margin = new Thickness(8),
-            Effect = new BlurEffect { Radius = 20 },
-        });
-        root.Children.Add(new Border
-        {
-            Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x0C, 0x0C, 0x15)),
-            BorderBrush = (Brush)res["GlassEdge"],
+            Background = (Brush)res["Panel"],
+            BorderBrush = (Brush)res["Edge"],
             BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(16),
-            Padding = new Thickness(14, 12, 16, 12),
+            CornerRadius = (CornerRadius)res["PanelCorner"],
+            Padding = new Thickness(16, 13, 16, 14),
+            Margin = new Thickness(12, 4, 12, 4),
+            UseLayoutRounding = true,
+            RenderTransform = _slide,
             Child = grid,
-        });
-        Content = root;
+        };
         MouseLeftButtonUp += (_, _) => FadeOut();
 
         Loaded += (_, _) =>
@@ -396,9 +353,9 @@ public class ToastWindow : Window
             Open.Add(this);
             Left = area.Right - ActualWidth - 4;
             Top = area.Bottom - ActualHeight - 4 - offset;
-            var ease = new QuinticEase { EasingMode = EasingMode.EaseOut };
-            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(250)));
-            _slide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(60, 0, TimeSpan.FromMilliseconds(450)) { EasingFunction = ease });
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(160)));
+            _slide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(24, 0, TimeSpan.FromMilliseconds(200)) { EasingFunction = ease });
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5.5) };
             timer.Tick += (_, _) => { timer.Stop(); FadeOut(); };
             timer.Start();
@@ -410,9 +367,9 @@ public class ToastWindow : Window
     {
         if (_closing) return;
         _closing = true;
-        var a = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(260));
+        var a = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(160));
         a.Completed += (_, _) => Close();
         BeginAnimation(OpacityProperty, a);
-        _slide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, 60, TimeSpan.FromMilliseconds(260)));
+        _slide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, 24, TimeSpan.FromMilliseconds(160)));
     }
 }

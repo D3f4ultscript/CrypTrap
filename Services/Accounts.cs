@@ -23,10 +23,10 @@ public class Account
     public Account Clone() => (Account)MemberwiseClone();
 
     [JsonIgnore] public string Title => string.IsNullOrWhiteSpace(Note) ? (string.IsNullOrWhiteSpace(DisplayName) ? Name : DisplayName) : Note;
-    [JsonIgnore] public string Sub => (Name != Title ? "@" + Name : "") + (Expired ? "   ·   Login expired" : "");
+    [JsonIgnore] public string Sub => (Name != Title ? "@" + Name : "") + (Expired ? ", login expired" : "");
     [JsonIgnore] public string Status => Expired ? "EXPIRED" : "READY";
     [JsonIgnore] public bool IsRunning => Launcher.Sessions.Any(s => s.Account?.UserId == UserId);
-    [JsonIgnore] public string LastUsedText => LastUsed == null ? "Never used" : "Last used " + LastUsed.Value.ToString("MMM d  ·  HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+    [JsonIgnore] public string LastUsedText => LastUsed == null ? "Never used" : "Last used " + LastUsed.Value.ToString("MMM d, HH:mm", System.Globalization.CultureInfo.InvariantCulture);
 }
 
 public class AccountGroup
@@ -282,7 +282,7 @@ public static class Accounts
         return true;
     });
 
-    // ---- What the top bar launches as ----
+    // ---- What Play launches as ----
 
     public static void SetActive(long account, string group)
     {
